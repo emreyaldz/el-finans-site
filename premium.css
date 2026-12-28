@@ -603,10 +603,10 @@ html.hash-jump body {
 
 /* Yüzdeler 1206 × 2622 ekran görüntüsündeki alanları izler. */
 .ai-phone .ai-screen-overlay {
-  --ai-field-left: 9.2%;
-  --ai-field-width: 81.6%;
-  --ai-text-top: 22.75%;
-  --ai-text-height: 13.7%;
+  --ai-field-left: 8.4%;
+  --ai-field-width: 83%;
+  --ai-text-top: 25.87%;
+  --ai-text-height: 12.45%;
   --ai-mark-amount: var(--ai-paper-amount);
   --ai-mark-category: var(--ai-paper-category);
   --ai-mark-date: var(--ai-paper-date);
@@ -645,11 +645,11 @@ html.hash-jump body {
   width: var(--ai-field-width);
   height: var(--ai-text-height);
 }
-.ai-screen-overlay .ai-ring-image { top: 16.15%; left: 50%; width: 40.8%; height: 4.75%; }
-.ai-screen-overlay .ai-ring-fill { top: 44.8%; left: var(--ai-field-left); width: var(--ai-field-width); height: 4.8%; }
-.ai-screen-overlay :is(.ai-ring-income, .ai-ring-expense) { top: 68.4%; width: 39.55%; height: 5.5%; }
+.ai-screen-overlay .ai-ring-image { top: 19.77%; left: 50%; width: 41.4%; height: 4.43%; }
+.ai-screen-overlay .ai-ring-fill { top: 48.29%; left: var(--ai-field-left); width: var(--ai-field-width); height: 4.39%; }
+.ai-screen-overlay :is(.ai-ring-income, .ai-ring-expense) { top: 69.98%; width: 40.4%; height: 5.02%; }
 .ai-screen-overlay .ai-ring-income { left: var(--ai-field-left); }
-.ai-screen-overlay .ai-ring-expense { left: 51.25%; }
+.ai-screen-overlay .ai-ring-expense { left: 51%; }
 .ai-layout[data-mode='receipt']:is([data-phase='switch'], [data-phase='scan']) .ai-screen-overlay .ai-ring-image,
 .ai-layout[data-phase='typing'] .ai-screen-overlay .ai-ring-text,
 .ai-layout[data-type='income']:is([data-phase='result'], [data-phase='hold']) .ai-screen-overlay .ai-ring-income,
