@@ -15,7 +15,8 @@
       document.querySelector('meta[name="theme-color"]').content = theme === 'light' ? '#fff' : '#000';
     })();
   </script>
-  <title>EL Finans — Gelir Gider Takibi, Bütçe ve Ortak Hesap Uygulaması</title>
+  <script>(function(){try{if(!/^tr/i.test(localStorage.getItem('el-finans-language')||navigator.language)){var c=document.documentElement.classList;c.add('lang-wait');setTimeout(function(){c.remove('lang-wait')},2500)}}catch(e){}})()</script>
+  <title data-en="EL Finans - Income &amp; Expense Tracker, Budget and Shared Account App">EL Finans - Gelir Gider Takibi, Bütçe ve Ortak Hesap Uygulaması</title>
   <meta name="description" content="EL Finans: gelir-gider takibi, rol korumalı ortak hesaplar, kredi kartı yönetimi, yapay zekâ destekli kayıt, bütçe limitleri ve şifreli kişisel veriler.">
   <link rel="canonical" href="https://elfinans.com/">
   <meta property="og:type" content="website">
@@ -23,7 +24,7 @@
   <meta property="og:locale" content="tr_TR">
   <meta property="og:locale:alternate" content="en_US">
   <meta property="og:url" content="https://elfinans.com/">
-  <meta property="og:title" content="EL Finans — Paranızı tek bakışta kontrol edin">
+  <meta property="og:title" content="EL Finans - Paranızı tek bakışta kontrol edin">
   <meta property="og:description" content="Gelir, gider, birikim ve kredi kartlarınız tek uygulamada. Şifreli kişisel veriler, güvenli ortak hesaplar ve yapay zekâ desteği.">
   <meta property="og:image" content="https://elfinans.com/images/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -34,9 +35,9 @@
   <link rel="apple-touch-icon" href="images/favicon-192.png">
   <link rel="preload" href="fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="fonts/fonts.css?v=20261125-1">
-  <link rel="stylesheet" href="site.css?v=20261129-1">
-  <link rel="stylesheet" href="premium.css?v=20261228-4">
-  <link rel="stylesheet" href="support-bot.css?v=20261129-1">
+  <link rel="stylesheet" href="site.css?v=20261228-9">
+  <link rel="stylesheet" href="premium.css?v=20261228-9">
+  <link rel="stylesheet" href="support-bot.css?v=20261228-9">
 </head>
 <body>
 <a class="skip-link" href="#main" data-en="Skip to content">İçeriğe geç</a>
@@ -60,12 +61,20 @@
       <div class="lang-switch">
         <button type="button" class="lang-toggle" aria-haspopup="menu" aria-expanded="false" aria-controls="lang-menu">
           <svg class="lang-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18m-9-9a15 15 0 0 1 0 18 15 15 0 0 1 0-18Z"/></svg>
-          <span class="lang-label" data-en="Language">Dil</span> <span class="lang-current">TR</span>
+          <span class="lang-label" data-en="Language">Dil</span> <span class="lang-current">Türkçe</span>
           <svg class="lang-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
         </button>
         <div class="lang-menu" id="lang-menu" role="menu" aria-label="Dil" data-label-en="Language" hidden>
           <button type="button" role="menuitemradio" data-set-lang="tr" lang="tr" aria-checked="true" tabindex="-1">Türkçe</button>
           <button type="button" role="menuitemradio" data-set-lang="en" lang="en" aria-checked="false" tabindex="-1">English</button>
+          <button type="button" role="menuitemradio" data-set-lang="de" lang="de" aria-checked="false" tabindex="-1">Deutsch</button>
+          <button type="button" role="menuitemradio" data-set-lang="fr" lang="fr" aria-checked="false" tabindex="-1">Français</button>
+          <button type="button" role="menuitemradio" data-set-lang="es" lang="es" aria-checked="false" tabindex="-1">Español</button>
+          <button type="button" role="menuitemradio" data-set-lang="pt" lang="pt" aria-checked="false" tabindex="-1">Português (Portugal)</button>
+          <button type="button" role="menuitemradio" data-set-lang="pt-BR" lang="pt-BR" aria-checked="false" tabindex="-1">Português (Brasil)</button>
+          <button type="button" role="menuitemradio" data-set-lang="it" lang="it" aria-checked="false" tabindex="-1">Italiano</button>
+          <button type="button" role="menuitemradio" data-set-lang="ja" lang="ja" aria-checked="false" tabindex="-1">日本語</button>
+          <button type="button" role="menuitemradio" data-set-lang="zh" lang="zh" aria-checked="false" tabindex="-1">简体中文</button>
         </div>
       </div>
       <button type="button" class="nav-burger" aria-label="Menüyü aç" data-label-en="Open menu" aria-controls="nav-drawer" aria-haspopup="dialog" aria-expanded="false">
@@ -138,20 +147,20 @@
             <div class="hero-devices">
               <div class="phone hero-tablet">
                 <div class="screen">
-                  <img src="images/screens/hero/tablet-ozet.webp" srcset="images/screens/hero/tablet-ozet-800.webp 800w, images/screens/hero/tablet-ozet.webp 1376w" sizes="(max-width: 900px) 560px, 680px" alt="EL Finans tablet ekranı — yan menü, finansal dağılım grafiği ve kategori ayrıntıları yan yana" width="1376" height="1032" data-alt-en="EL Finans on a tablet — side menu, breakdown chart and category details side by side" fetchpriority="high">
+                  <img src="images/screens/hero/tablet-ozet.webp" srcset="images/screens/hero/tablet-ozet-800.webp 800w, images/screens/hero/tablet-ozet.webp 1376w" sizes="(max-width: 900px) 560px, 680px" alt="EL Finans tablet ekranı - yan menü, finansal dağılım grafiği ve kategori ayrıntıları yan yana" width="1376" height="1032" data-alt-en="EL Finans on a tablet - side menu, breakdown chart and category details side by side" fetchpriority="high">
                 </div>
               </div>
               <div class="phone hero-phone">
                 <div class="screen">
                   <span class="island" aria-hidden="true"></span>
-                  <img src="images/screens/feature-sections/özet.webp" srcset="images/screens/feature-sections/özet-804.webp 804w, images/screens/feature-sections/özet.webp 1206w" sizes="(max-width: 900px) 190px, 260px" alt="EL Finans özet ekranı — gelir, gider, net durum ve finansal dağılım grafiği" width="1206" height="2622" data-alt-en="EL Finans summary screen — income, expenses, net position and breakdown chart" fetchpriority="high">
+                  <img src="images/screens/feature-sections/özet.webp" srcset="images/screens/feature-sections/özet-804.webp 804w, images/screens/feature-sections/özet.webp 1206w" sizes="(max-width: 900px) 190px, 260px" alt="EL Finans özet ekranı - gelir, gider, net durum ve finansal dağılım grafiği" width="1206" height="2622" data-alt-en="EL Finans summary screen - income, expenses, net position and breakdown chart" fetchpriority="high">
                 </div>
               </div>
               <div class="phone hero-watch">
                 <i class="watch-band watch-band-top" aria-hidden="true"></i>
                 <i class="watch-band watch-band-bottom" aria-hidden="true"></i>
                 <div class="screen">
-                  <img src="images/screens/hero/saat-ozet.webp" alt="EL Finans saat ekranı — bu ayın gelir, gider ve kalan tutarı" width="422" height="514" data-alt-en="EL Finans on a watch — this month’s income, expenses and balance">
+                  <img src="images/screens/hero/saat-ozet.webp" alt="EL Finans saat ekranı - bu ayın gelir, gider ve kalan tutarı" width="422" height="514" data-alt-en="EL Finans on a watch - this month’s income, expenses and balance">
                 </div>
               </div>
             </div>
@@ -159,19 +168,17 @@
               <div class="bank-card" aria-hidden="true">
                 <span>EL Finans</span><i class="bank-chip"></i><b>•••• 4821</b>
               </div>
-              <div class="coin coin-one" aria-hidden="true"><i><span>₺</span><span>₺</span></i></div>
-              <div class="coin coin-two" aria-hidden="true"><i><span>₺</span><span>₺</span></i></div>
               <div class="float-chip glass chip-income" aria-hidden="true">
                 <span class="fc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></span>
-                <span><small data-en="Income">Gelir</small><b>₺91.570</b></span>
+                <span><small data-en="Income">Gelir</small><b data-en="$5,238">₺91.570</b></span>
               </div>
               <div class="float-chip glass chip-expense" aria-hidden="true">
                 <span class="fc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></span>
-                <span><small data-en="Expenses">Gider</small><b>₺39.660</b></span>
+                <span><small data-en="Expenses">Gider</small><b data-en="$2,494">₺39.660</b></span>
               </div>
               <div class="float-chip glass chip-net" aria-hidden="true">
                 <span class="fc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="m7 14 4-4 4 4 5-6"/></svg></span>
-                <span><small data-en="Net Position">Net Durum</small><b>₺51.910</b></span>
+                <span><small data-en="Net Position">Net Durum</small><b data-en="$2,744">₺51.910</b></span>
               </div>
             </div>
           </div>
@@ -227,7 +234,7 @@
                     <p><span class="hl-part" data-en="Income and expense dots on a monthly calendar.">Aylık takvimde gelir/gider noktaları.</span> <span class="hl-part" data-en="Every detail of the selected day, one tap away.">Seçtiğiniz günün tüm detayları tek dokunuşla önünüzde.</span></p>
                   </div>
                   <div class="highlight-media">
-                    <div class="phone highlight-phone"><div class="screen"><span class="island" aria-hidden="true"></span><img src="images/screens/feature-sections/takvim.webp" srcset="images/screens/feature-sections/takvim-804.webp 804w, images/screens/feature-sections/takvim.webp 1206w" sizes="(max-width: 900px) 270px, 400px" alt="Takvim görünümü — günlük gelir ve gider detayları" data-alt-en="Calendar view — daily income and expense details" width="1206" height="2622" loading="eager" fetchpriority="low" decoding="async"></div></div>
+                    <div class="phone highlight-phone"><div class="screen"><span class="island" aria-hidden="true"></span><img src="images/screens/feature-sections/takvim.webp" srcset="images/screens/feature-sections/takvim-804.webp 804w, images/screens/feature-sections/takvim.webp 1206w" sizes="(max-width: 900px) 270px, 400px" alt="Takvim görünümü - günlük gelir ve gider detayları" data-alt-en="Calendar view - daily income and expense details" width="1206" height="2622" loading="eager" fetchpriority="low" decoding="async"></div></div>
                   </div>
                 </article>
                 <article class="highlight-card" aria-roledescription="slide" aria-label="4 / 5">
@@ -236,7 +243,7 @@
                     <p><span class="hl-part" data-en="Gold, foreign currency, time deposits and goal piggy banks in a single view.">Altın, döviz, vadeli mevduat ve hedef kumbaralar tek görselde.</span> <span class="hl-part" data-en="Live TRY value with real market rates.">Gerçek piyasa kurlarıyla anlık TRY karşılığı.</span></p>
                   </div>
                   <div class="highlight-media">
-                    <div class="phone highlight-phone"><div class="screen"><span class="island" aria-hidden="true"></span><img src="images/screens/feature-sections/varlik-dagilimi.webp" srcset="images/screens/feature-sections/varlik-dagilimi-804.webp 804w, images/screens/feature-sections/varlik-dagilimi.webp 1206w" sizes="(max-width: 900px) 270px, 400px" alt="Varlık dağılımı — altın, döviz ve birikimlerin grafiği" data-alt-en="Asset allocation — gold, currency and savings chart" width="1206" height="2622" loading="eager" fetchpriority="low" decoding="async"></div></div>
+                    <div class="phone highlight-phone"><div class="screen"><span class="island" aria-hidden="true"></span><img src="images/screens/feature-sections/varlik-dagilimi.webp" srcset="images/screens/feature-sections/varlik-dagilimi-804.webp 804w, images/screens/feature-sections/varlik-dagilimi.webp 1206w" sizes="(max-width: 900px) 270px, 400px" alt="Varlık dağılımı - altın, döviz ve birikimlerin grafiği" data-alt-en="Asset allocation - gold, currency and savings chart" width="1206" height="2622" loading="eager" fetchpriority="low" decoding="async"></div></div>
                   </div>
                 </article>
                 <article class="highlight-card" aria-roledescription="slide" aria-label="5 / 5">
@@ -277,8 +284,8 @@
         <div class="section-reveal ai-layout" data-mode="receipt" data-type="expense">
           <div class="ai-copy">
             <span class="badge" data-en="AI Assistant">Yapay Zeka Asistan</span>
-            <h2 id="ai-title" data-en='Just describe it — <span class="accent">we handle the rest</span>'>Sadece yazın — <span class="accent">gerisi bizde</span></h2>
-            <p class="lede" data-en="Describe it in natural language; AI fills in the amount, category and date automatically. You can also snap a receipt photo — the assistant prepares the form for you.">Doğal dilde anlatın; yapay zeka tutar, kategori ve tarihi otomatik doldursun. Fiş fotoğrafı da çekebilirsiniz — asistan formu sizin için hazırlar.</p>
+            <h2 id="ai-title" data-en='Just describe it&nbsp;- <span class="accent">we handle the rest</span>'>Sadece yazın&nbsp;- <span class="accent">gerisi bizde</span></h2>
+            <p class="lede" data-en="Describe it in natural language; AI fills in the amount, category and date automatically. You can also snap a receipt photo - the assistant prepares the form for you.">Doğal dilde anlatın; yapay zeka tutar, kategori ve tarihi otomatik doldursun. Fiş fotoğrafı da çekebilirsiniz - asistan formu sizin için hazırlar.</p>
             <div class="ai-modes" role="group" aria-label="Giriş yöntemi" data-label-en="Input method">
               <button class="ai-mode" type="button" aria-pressed="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h4l2-2h4l2 2h4a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="3.5"/></svg>
@@ -292,18 +299,18 @@
             <div class="ai-prompts" role="group" aria-label="Örnek cümleler" data-label-en="Example sentences">
               <button class="ai-prompt" type="button" aria-pressed="false">
                 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1.4 6.4 3.6 8.6 10 10-6.4 1.4-8.6 3.6-10 10C10.6 15.6 8.4 13.4 2 12c6.4-1.4 8.6-3.6 10-10Z"/></svg>
-                <span data-en="450 TL groceries">Markete 450 TL</span>
+                <span data-en="$45 groceries">Markete 450 TL</span>
               </button>
               <button class="ai-prompt" type="button" aria-pressed="false">
                 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1.4 6.4 3.6 8.6 10 10-6.4 1.4-8.6 3.6-10 10C10.6 15.6 8.4 13.4 2 12c6.4-1.4 8.6-3.6 10-10Z"/></svg>
-                <span data-en="Salary received 85,000 TL">Maaş yattı 85.000 TL</span>
+                <span data-en="Salary received $4,200">Maaş yattı 85.000 TL</span>
               </button>
               <button class="ai-prompt" type="button" aria-pressed="false">
                 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1.4 6.4 3.6 8.6 10 10-6.4 1.4-8.6 3.6-10 10C10.6 15.6 8.4 13.4 2 12c6.4-1.4 8.6-3.6 10-10Z"/></svg>
-                <span data-en="Dinner last night 1,250 TL">Dün akşam yemeği 1.250 TL</span>
+                <span data-en="Dinner last night $62">Dün akşam yemeği 1.250 TL</span>
               </button>
             </div>
-            <p class="ai-note" data-en="Sample output — that's really all it takes in the app.">Örnek çıktı — uygulamada gerçekten bu kadar kolay.</p>
+            <p class="ai-note" data-en="Sample output - that's really all it takes in the app.">Örnek çıktı - uygulamada gerçekten bu kadar kolay.</p>
           </div>
           <div class="ai-visual">
             <div class="phone ai-phone">
@@ -348,7 +355,7 @@
                 <div class="ai-receipt">
                   <span class="ai-receipt-paper"></span>
                   <div class="ai-receipt-heading">
-                    <strong>MARKET</strong>
+                    <strong data-en="GROCERY">MARKET</strong>
                     <span class="ai-detect ai-corners" data-field="category"></span>
                   </div>
                   <div class="ai-receipt-meta">
@@ -356,14 +363,14 @@
                     <span class="ai-detect ai-corners" data-field="date"></span>
                   </div>
                   <div class="ai-receipt-items">
-                    <div><span data-en="Bread">Ekmek</span><span data-en="15.00">15,00</span></div>
-                    <div><span data-en="Milk">Süt</span><span data-en="42.50">42,50</span></div>
-                    <div><span data-en="Cheese">Peynir</span><span data-en="189.90">189,90</span></div>
-                    <div><span data-en="Fruit">Meyve</span><span data-en="112.60">112,60</span></div>
-                    <div><span data-en="Detergent">Deterjan</span><span data-en="90.00">90,00</span></div>
+                    <div><span data-en="Bread">Ekmek</span><span data-en="1.50">15,00</span></div>
+                    <div><span data-en="Milk">Süt</span><span data-en="4.25">42,50</span></div>
+                    <div><span data-en="Cheese">Peynir</span><span data-en="18.99">189,90</span></div>
+                    <div><span data-en="Fruit">Meyve</span><span data-en="11.26">112,60</span></div>
+                    <div><span data-en="Detergent">Deterjan</span><span data-en="9.00">90,00</span></div>
                   </div>
                   <strong class="ai-receipt-total">
-                    <span data-en="TOTAL">TOPLAM</span><span data-en="450.00">450,00</span>
+                    <span data-en="TOTAL">TOPLAM</span><span data-en="45.00">450,00</span>
                     <span class="ai-detect ai-corners" data-field="amount"></span>
                   </strong>
                   <span class="ai-scan-beam"></span>
@@ -534,15 +541,15 @@
                 </div>
                 <div class="plan-row">
                   <dt data-en="AI assistant">Yapay zeka asistanı</dt>
-                  <dd><span class="plan-dash" role="img" aria-label="Yok" data-label-en="Not included">—</span></dd>
+                  <dd><span class="plan-dash" role="img" aria-label="Yok" data-label-en="Not included">-</span></dd>
                 </div>
                 <div class="plan-row">
                   <dt data-en="Encrypted cloud backup and cross-device restore">Şifreli bulut yedeği ve cihazlar arası geri yükleme</dt>
-                  <dd><span class="plan-dash" role="img" aria-label="Yok" data-label-en="Not included">—</span></dd>
+                  <dd><span class="plan-dash" role="img" aria-label="Yok" data-label-en="Not included">-</span></dd>
                 </div>
                 <div class="plan-row">
                   <dt data-en="Shared-account permissions">Ortak hesap yetkileri</dt>
-                  <dd><span class="plan-dash" role="img" aria-label="Yok" data-label-en="Not included">—</span></dd>
+                  <dd><span class="plan-dash" role="img" aria-label="Yok" data-label-en="Not included">-</span></dd>
                 </div>
               </dl>
               <div class="plan-actions">
@@ -597,7 +604,7 @@
     <div class="viewport-stage">
       <div class="scene-frame">
         <div class="section-reveal">
-          <div class="cta-card glass" data-tilt>
+          <div class="cta-card glass">
             <span class="badge" data-en="Ready?">Hazır mısınız?</span>
             <h2 id="download-title" data-en='Take control of your budget <span class="accent">today</span>'>Bütçenizi bugün <span class="accent">kontrol altına alın</span></h2>
             <p class="lede" data-en="Download EL Finans and manage your income, expenses and savings from a single app. Basic tracking works without an account; Premium requires sign-in for secure account-based services.">EL Finans'ı indirin; gelirinizi, giderinizi ve birikiminizi tek uygulamadan yönetin. Temel takip hesapsız çalışır; güvenli hesap hizmetleri içeren Premium için giriş gerekir.</p>
@@ -635,6 +642,9 @@
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
   </button>
   <div class="shot-modal-frame"><img alt="" width="1206" height="2622" decoding="async"></div>
+  <button class="icon-button shot-modal-step shot-modal-prev" type="button" aria-label="Önceki" data-label-en="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+  <span class="shot-modal-count" aria-live="polite"></span>
+  <button class="icon-button shot-modal-step shot-modal-next" type="button" aria-label="Sonraki" data-label-en="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
 </dialog>
 
 <footer class="footer" data-tone="alt">
@@ -662,9 +672,9 @@
   <div class="copy-line" data-en="© 2026 EL Finans. All rights reserved.">© 2026 EL Finans. Tüm hakları saklıdır.</div>
 </footer>
 
-<script src="consent.js?v=20261125-2"></script>
-<script src="site.js?v=20261129-1"></script>
-<script src="premium.js?v=20261129-4"></script>
-<script src="support-bot.js?v=20261125-4"></script>
+<script src="consent.js?v=20261228-9"></script>
+<script src="site.js?v=20261228-9"></script>
+<script src="premium.js?v=20261228-9"></script>
+<script src="support-bot.js?v=20261228-9"></script>
 </body>
 </html>

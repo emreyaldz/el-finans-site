@@ -27,6 +27,146 @@
     }];
     var qa = [
       {
+        id: 'add-record',
+        question: { tr: "Gelir veya gider nasıl eklenir?", en: "How do I add income or an expense?" },
+        category: 'records',
+        related: ['edit-record', 'recurring', 'quick-entry'],
+        keywords: ['gelir ekle', 'gider ekle', 'gelir nasıl ekle', 'gider nasıl ekle', 'kayıt ekle', 'kayıt nasıl', 'harcama ekle', 'harcama gir', 'işlem ekle', 'maaş ekle', 'maaşımı', 'add income', 'add expense', 'add an expense', 'add a record', 'add transaction', 'record an expense', 'enter expense', 'log expense', 'new entry'],
+        search: { tr: "gelir ekle / gider ekle / gelir nasıl ekle / gider nasıl ekle / kayıt ekle / kayıt nasıl / harcama ekle / harcama gir / işlem ekle / maaş ekle / maaşımı", en: "add income / add expense / add an expense / add a record / add transaction / record an expense / enter expense / log expense / new entry" },
+        tr: "Ekle sekmesini açın, Gelir ya da Gider seçin. Tutarı, tarihi, kategoriyi ve hesabı girip Kaydet düğmesine dokunun. Kayıt Hareket sekmesinde görünür.",
+        en: "Open the Add tab and choose Income or Expense. Enter the amount, date, category and account, then tap Save. The entry appears in the Activity tab."
+      },
+      {
+        id: 'edit-record',
+        question: { tr: "Bir kaydı nasıl düzeltir veya silerim?", en: "How do I edit or delete an entry?" },
+        category: 'records',
+        related: ['add-record', 'search', 'reset-data'],
+        keywords: ['kayıt düzenle', 'kaydı düzenle', 'kayıt sil', 'kaydı sil', 'kaydı nasıl sil', 'yanlış girdim', 'yanlış kayıt', 'yanlış yazdım', 'işlem sil', 'harcama sil', 'gider sil', 'gelir sil', 'edit entry', 'edit a record', 'edit transaction', 'delete entry', 'delete a record', 'delete transaction', 'delete an expense', 'wrong amount', 'fix a mistake'],
+        search: { tr: "kayıt düzenle / kaydı düzenle / kayıt sil / kaydı sil / kaydı nasıl sil / yanlış girdim / yanlış kayıt / yanlış yazdım / işlem sil / harcama sil / gider sil / gelir sil", en: "edit entry / edit a record / edit transaction / delete entry / delete a record / delete transaction / delete an expense / wrong amount / fix a mistake" },
+        tr: "Hareket sekmesinde kaydı sola kaydırın, düzenleme ve silme düğmeleri açılır. Tablette listeden kaydı seçip sağdaki düğmeleri kullanabilirsiniz.",
+        en: "In the Activity tab, swipe the entry to the left to show the edit and delete buttons. On a tablet, select the entry in the list and use the buttons on the right."
+      },
+      {
+        id: 'recurring',
+        question: { tr: "Kira ve fatura gibi düzenli ödemeleri nasıl eklerim?", en: "How do I add regular payments like rent and bills?" },
+        category: 'records',
+        related: ['add-record', 'calendar', 'notifications'],
+        keywords: ['sabit kayıt', 'sabit gider', 'sabit gelir', 'düzenli ödeme', 'tekrarlayan', 'tekrar eden', 'her ay', 'fatura ekle', 'kira ekle', 'abonelik ekle', 'taksitli kayıt', 'taksit ekle', 'taksit gir', 'recurring', 'repeat', 'every month', 'monthly bill', 'regular payment', 'add installment', 'installment plan'],
+        search: { tr: "sabit kayıt / sabit gider / sabit gelir / düzenli ödeme / tekrarlayan / tekrar eden / her ay / fatura ekle / kira ekle / abonelik ekle / taksitli kayıt / taksit ekle / taksit gir", en: "recurring / repeat / every month / monthly bill / regular payment / add installment / installment plan" },
+        tr: "Ekle sekmesinde Sabit Kayıt seçin. Haftalık, aylık veya yıllık tekrar eden ödemeler için Periyodik, taksitler için Taksitli seçeneğini kullanın. Başlangıç ve bitiş tarihini belirleyip kaydedin.",
+        en: "In the Add tab, choose Recurring Entry. Use Periodic for payments that repeat weekly, monthly or yearly, and Installment for installments. Set the start and end dates, then save."
+      },
+      {
+        id: 'quick-entry',
+        question: { tr: "Fişten veya yazıyla kayıt ekleyebilir miyim?", en: "Can I add an entry from a receipt or by typing a sentence?" },
+        category: 'records',
+        related: ['add-record', 'ai', 'watch'],
+        keywords: ['hızlı kayıt', 'fiş tara', 'fiş oku', 'fiş ekle', 'fişten', 'makbuz', 'fotoğraftan', 'yazarak ekle', 'cümle yaz', 'serbest metin', 'scan receipt', 'receipt', 'quick entry', 'from a photo', 'free text'],
+        search: { tr: "hızlı kayıt / fiş tara / fiş oku / fiş ekle / fişten / makbuz / fotoğraftan / yazarak ekle / cümle yaz / serbest metin", en: "scan receipt / receipt / quick entry / from a photo / free text" },
+        tr: "Evet. Ekle sekmesindeki Hızlı Kayıt Asistanı yazdığınız cümleden formu doldurur, siz kontrol edip kaydedersiniz. Görüntü seçeneğiyle fiş, görsel veya PDF okutmak ve yapay zekâyı kullanmak için hesap ve Premium gerekir.",
+        en: "Yes. Quick Entry Assistant in the Add tab fills in the form from the sentence you type; you check it and save. Reading a receipt, image or PDF with Image and using AI require an account and Premium."
+      },
+      {
+        id: 'search',
+        question: { tr: "Eski kayıtlarımı nasıl bulurum?", en: "How do I find past entries?" },
+        category: 'records',
+        related: ['edit-record', 'calendar', 'reports'],
+        keywords: ['kayıt ara', 'kayıt bul', 'eski kayıt', 'geçmiş kayıt', 'geçmiş harcama', 'filtre', 'harcamalarımı gör', 'search', 'find an entry', 'find old', 'filter', 'past transactions', 'history'],
+        search: { tr: "kayıt ara / kayıt bul / eski kayıt / geçmiş kayıt / geçmiş harcama / filtre / harcamalarımı gör", en: "search / find an entry / find old / filter / past transactions / history" },
+        tr: "Hareket sekmesindeki Hareket Filtreleri bölümünde kelimeyle arama yapabilir, kayıtları türe, kategoriye ve hesaba göre süzebilirsiniz.",
+        en: "In the Activity tab, use Activity Filters to search by word and filter entries by type, category and account."
+      },
+      {
+        id: 'calendar',
+        question: { tr: "Ödemelerimi takvimde görebilir miyim?", en: "Can I see my payments on a calendar?" },
+        category: 'records',
+        related: ['recurring', 'notifications', 'debts'],
+        keywords: ['takvim', 'yaklaşan ödeme', 'ödeme günü', 'hangi gün', 'calendar', 'upcoming payment', 'due date'],
+        search: { tr: "takvim / yaklaşan ödeme / ödeme günü / hangi gün", en: "calendar / upcoming payment / due date" },
+        tr: "Evet. Hareket sekmesindeki takvim simgesine dokunun. Seçtiğiniz günün gelirlerini, giderlerini, sabit kayıtlarını ve borç ya da alacak vadelerini görürsünüz.",
+        en: "Yes. Tap the calendar icon in the Activity tab. You see the income, expenses, recurring entries and debt or receivable due dates for the day you select."
+      },
+      {
+        id: 'debts',
+        question: { tr: "Borç ve alacaklarımı nasıl takip ederim?", en: "How do I track money I owe or am owed?" },
+        category: 'features',
+        related: ['savings', 'calendar', 'add-record'],
+        keywords: ['borç', 'borcum', 'alacak', 'borç verdim', 'borç aldım', 'ödünç', 'debt', 'lent', 'borrowed', 'loan to', 'owe', 'receivable'],
+        search: { tr: "borç / borcum / alacak / borç verdim / borç aldım / ödünç", en: "debt / lent / borrowed / loan to / owe / receivable" },
+        tr: "Birikim sekmesinde Kayıt Ekle bölümünden Borç & Alacak seçin, Borç Aldım veya Borç Verdim olarak kişiyi, tutarı ve tarihi girin. Ödeme ya da tahsilat ekledikçe kalan tutar güncellenir.",
+        en: "In the Savings tab, choose Debt & Credit under Add Record, then select I Borrowed or I Lent and enter the person, amount and date. The remaining amount updates as you add payments or collections."
+      },
+      {
+        id: 'hide-amounts',
+        question: { tr: "Tutarları gizleyebilir miyim?", en: "Can I hide the amounts?" },
+        category: 'security',
+        related: ['app-lock', 'security', 'watch'],
+        keywords: ['tutarları gizle', 'tutar gizle', 'bakiyeyi gizle', 'parayı gizle', 'rakamları gizle', 'gizlemek', 'hide amounts', 'hide balance', 'hide my balance', 'hide numbers'],
+        search: { tr: "tutarları gizle / tutar gizle / bakiyeyi gizle / parayı gizle / rakamları gizle / gizlemek", en: "hide amounts / hide balance / hide my balance / hide numbers" },
+        tr: "Evet. Ekranlardaki göz simgesine dokunun ya da Ayarlar → Güvenlik bölümünde Tutarları Gizle seçeneğini açın. Aynı bölümde bildirimlerdeki tutarları da gizleyebilirsiniz.",
+        en: "Yes. Tap the eye icon on the screens or turn on Hide Amounts in Settings → Security. You can also hide amounts in notifications there."
+      },
+      {
+        id: 'accounts',
+        question: { tr: "Birden fazla bütçe hesabı açabilir miyim?", en: "Can I have more than one budget account?" },
+        category: 'features',
+        related: ['shared-account', 'account', 'categories'],
+        keywords: ['ikinci hesap', 'yeni hesap', 'birden fazla hesap', 'ayrı hesap', 'iş hesabı', 'hesap ekle', 'second account', 'another account', 'multiple accounts', 'separate account', 'business account'],
+        search: { tr: "ikinci hesap / yeni hesap / birden fazla hesap / ayrı hesap / iş hesabı / hesap ekle", en: "second account / another account / multiple accounts / separate account / business account" },
+        tr: "Evet. Ayarlar → Hesaplarım → Yeni Hesap yolundan örneğin ev ve iş için ayrı hesaplar oluşturabilirsiniz. Ortak hesap için giriş yapmak ve Premium gerekir.",
+        en: "Yes. In Settings → My Accounts → New Account you can create separate accounts, for example for home and work. A shared account requires signing in and Premium."
+      },
+      {
+        id: 'watch',
+        question: { tr: "Akıllı saatte kullanabilir miyim?", en: "Can I use it on a smartwatch?" },
+        category: 'features',
+        related: ['platform', 'quick-entry', 'hide-amounts'],
+        keywords: ['saat', 'akıllı saat', 'apple watch', 'wear os', 'kadran', 'watch', 'smartwatch', 'watch face'],
+        search: { tr: "saat / akıllı saat / apple watch / wear os / kadran", en: "watch / smartwatch / watch face" },
+        tr: "Evet. Apple Watch ve Wear OS saatlerde aylık özetinizi ve yaklaşan ödemelerinizi görebilir, tuşlarla veya sesle kayıt ekleyebilirsiniz. Saat, telefondaki EL Finans ile eşleşmiş olmalıdır. Tutarların saatte görünmesini Ayarlar → Güvenlik bölümünden seçersiniz.",
+        en: "Yes. On Apple Watch and Wear OS watches you can see your monthly summary and upcoming payments, and add entries with the keypad or by voice. The watch must be paired with EL Finans on your phone. You choose whether amounts appear on the watch in Settings → Security."
+      },
+      {
+        id: 'offline',
+        question: { tr: "İnternetsiz çalışır mı?", en: "Does it work without internet?" },
+        category: 'features',
+        related: ['account', 'backup', 'currency'],
+        keywords: ['internetsiz', 'internet olmadan', 'çevrimdışı', 'internet gerek', 'offline', 'without internet', 'no internet'],
+        search: { tr: "internetsiz / internet olmadan / çevrimdışı / internet gerek", en: "offline / without internet / no internet" },
+        tr: "Evet. Kayıt ekleme, özet ve bütçe gibi temel özellikler cihazınızda çalışır. Güncel kurlar, giriş, bulut yedeği, ortak hesap eşitlemesi ve yapay zekâ için internet gerekir.",
+        en: "Yes. Basic features such as adding entries, the summary and budgets work on your device. Live rates, signing in, cloud backup, shared account sync and AI need an internet connection."
+      },
+      {
+        id: 'home-cards',
+        question: { tr: "Özet ekranındaki kartları düzenleyebilir miyim?", en: "Can I rearrange the cards on the summary screen?" },
+        category: 'features',
+        related: ['appearance', 'budget', 'reports'],
+        keywords: ['özet kart', 'kartları sırala', 'kartları gizle', 'kart sırası', 'ana ekranı düzenle', 'ana ekranı özelleştir', 'rearrange', 'reorder', 'hide cards', 'customize home', 'customize summary'],
+        search: { tr: "özet kart / kartları sırala / kartları gizle / kart sırası / ana ekranı düzenle / ana ekranı özelleştir", en: "rearrange / reorder / hide cards / customize home / customize summary" },
+        tr: "Evet. Ayarlar → Ekran ve Görünüm → Özet Kartları bölümünden kartların sırasını değiştirebilir ve istemediklerinizi gizleyebilirsiniz.",
+        en: "Yes. In Settings → Display & Appearance → Summary Cards you can change the order of the cards and hide the ones you don't need."
+      },
+      {
+        id: 'reset-data',
+        question: { tr: "Hesabımı silmeden kayıtlarımı sıfırlayabilir miyim?", en: "Can I clear my entries without deleting my account?" },
+        category: 'security',
+        related: ['delete', 'backup', 'edit-record'],
+        keywords: ['sıfırla', 'baştan başla', 'tüm kayıtları sil', 'kayıtları temizle', 'her şeyi sil', 'start over', 'start fresh', 'reset data', 'reset the app', 'delete all entries', 'clear all'],
+        search: { tr: "sıfırla / baştan başla / tüm kayıtları sil / kayıtları temizle / her şeyi sil", en: "start over / start fresh / reset data / reset the app / delete all entries / clear all" },
+        tr: "Evet. Ayarlar → Veri Yönetimi → Hesabı Sıfırla bölümündeki Yerel Verileri Sil seçeneği cihazdaki tüm finans kayıtlarını siler, üyeliğiniz ve bulut yedekleriniz kalır. Bu işlem geri alınamaz; önce yedek almanızı öneririz.",
+        en: "Yes. Delete Local Data in Settings → Data Management → Reset Account deletes all financial entries on the device, while your membership and cloud backups remain. This cannot be undone, so we recommend making a backup first."
+      },
+      {
+        id: 'notes',
+        question: { tr: "Uygulamada not tutabilir miyim?", en: "Can I keep notes in the app?" },
+        category: 'features',
+        related: ['home-cards', 'search', 'add-record'],
+        keywords: ['not ekle', 'not al', 'notlar', 'not tut', 'notes', 'take a note', 'add a note'],
+        search: { tr: "not ekle / not al / notlar / not tut", en: "notes / take a note / add a note" },
+        tr: "Evet. Ayarlar → Notlar bölümünde artı düğmesine dokunup not ekleyebilir, notlarınızda arama yapabilirsiniz.",
+        en: "Yes. In Settings → Notes, tap the plus button to add a note. You can also search your notes."
+      },
+      {
         id: 'account',
         question: { tr: "Hesap oluşturmadan kullanabilir miyim?", en: "Can I use it without an account?" },
         category: 'security',
@@ -56,6 +196,7 @@
       },
       {
         id: 'premium',
+        search: { tr: "abonelik iptal", en: "cancel subscription / cancel premium" },
         question: { tr: "Premium aboneliğimi nasıl yönetirim?", en: "How do I manage my Premium subscription?" },
         category: 'premium',
         related: ['ai', 'ads', 'terms'],
@@ -81,10 +222,11 @@
         keywords: ['kullanım şart', 'şartlar', 'terms', 'sorumluluk', 'fikri mülkiyet'],
         actions: [{ label: { tr: 'Kullanım Şartları', en: 'Terms of Use' }, href: '/terms' }],
         tr: 'Kullanım şartları; kullanıcı sorumlulukları, premium üyelik, reklamlar, sorumluluk sınırı ve fikri mülkiyet gibi başlıkları Kullanım Şartları sayfasında bulabilirsiniz.',
-        en: 'You can find the terms of use — user responsibilities, premium membership, advertising, limitation of liability and intellectual property — on the Terms of Use page.'
+        en: 'You can find the terms of use - user responsibilities, premium membership, advertising, limitation of liability and intellectual property - on the Terms of Use page.'
       },
       {
         id: 'delete',
+        search: { tr: "hesap sil / hesabı kapat", en: "delete account / close account" },
         question: { tr: "Hesabımı nasıl silerim?", en: "How do I delete my account?" },
         category: 'security',
         related: ['security', 'shared-account', 'contact'],
@@ -113,7 +255,7 @@
       },
       {
         id: 'bug',
-        question: { tr: "Bir hata buldum, nasıl bildiririm?", en: "I found a bug — how do I report it?" },
+        question: { tr: "Bir hata buldum, nasıl bildiririm?", en: "I found a bug - how do I report it?" },
         category: 'support',
         related: ['contact'],
         keywords: ['hata', 'bug', 'çöktü', 'crash', 'sorun bildir', 'report'],
@@ -134,7 +276,7 @@
       {
         id: 'categories',
         question: { tr: "Kategorileri özelleştirebilir miyim?", en: "Can I customize categories?" },
-        category: 'features',
+        category: 'records',
         related: ['budget', 'creditcard', 'appearance'],
         keywords: ['kategori', 'category', 'categories'],
         tr: 'Gelir/gider kategorileri (Maaş, Ek Gelir, Kira, Kredi Borcu, Kredi Kartı, Market vb.) hazır renk ve emoji ile gelir; Ayarlar → Kategori Yönetimi bölümünden kendi kategorilerinizi ekleyebilir, yeniden adlandırabilir veya renk/simgesini değiştirebilirsiniz.',
@@ -142,21 +284,22 @@
       },
       {
         id: 'currency',
+        search: { tr: "para birimi / döviz / dolar / euro", en: "currency / change currency / dollar / euro" },
         question: { tr: "Hangi para birimlerini destekliyor?", en: "Which currencies are supported?" },
         category: 'features',
         related: ['savings', 'reports'],
-        keywords: ['para birim', 'döviz', 'currency', 'usd', 'euro', 'altın', 'gümüş', 'kripto', 'crypto', 'gold', 'silver'],
-        tr: 'Uygulamanın ana para birimi Türk Lirası\'dır. Ayrıca döviz (USD/EUR/GBP), altın (gram/çeyrek/yarım/tam), gümüş ve kripto (BTC/ETH/USDT) gibi varlıkları güncel piyasa kurlarıyla birikimlerinizde takip edebilirsiniz.',
-        en: 'The app\'s base currency is Turkish Lira. You can also track assets like foreign currency (USD/EUR/GBP), gold (gram/quarter/half/full), silver and crypto (BTC/ETH/USDT) in your savings with live market rates.'
+        keywords: ['para birimi değiş', 'ana para birimi', 'change currency', 'dolar', 'kur', 'para birim', 'döviz', 'currency', 'usd', 'euro', 'altın', 'gümüş', 'kripto', 'crypto', 'gold', 'silver'],
+        tr: "Ana para birimini Ayarlar → Dil ve Para Birimi bölümünden seçersiniz: TRY, USD, EUR, GBP, BRL, INR, JPY veya CNY. Birikimlerinizde döviz (USD/EUR/GBP), altın (gram/çeyrek/yarım/tam), gümüş ve kripto (BTC/ETH/USDT) varlıklarını da güncel kurlarla takip edebilirsiniz.",
+        en: "You choose the main currency in Settings → Language & Currency: TRY, USD, EUR, GBP, BRL, INR, JPY or CNY. In your savings you can also track foreign currency (USD/EUR/GBP), gold (gram/quarter/half/full), silver and crypto (BTC/ETH/USDT) with live rates."
       },
       {
         id: 'creditcard',
         question: { tr: "Kredi kartımı nasıl takip ederim?", en: "How do I track my credit card?" },
         category: 'features',
         related: ['budget', 'categories', 'reports'],
-        keywords: ['kredi kart', 'ekstre', 'limit', 'asgari ödeme', 'credit card', 'statement', 'minimum payment', 'taksit', 'installment'],
-        tr: 'Kredi kartı takibinde ekstre/son ödeme tarihi, asgari ödeme tutarı, kullanılabilir/kullanılan limit, taksitli alışverişler, nakit avans ve gecikme faizi gibi tüm ekstre süreci modellenir. Yaklaşan ekstreleri önden görebilirsiniz.',
-        en: 'Credit card tracking models the full statement cycle: statement/due dates, minimum payment amount, available/used limit, installment purchases, cash advances and late fees. You can preview upcoming statements in advance.'
+        keywords: ['kart ekle', 'kredi kartı ekle', 'add card', 'add a card', 'kredi kart', 'ekstre', 'limit', 'asgari ödeme', 'credit card', 'statement', 'minimum payment', 'taksit', 'installment'],
+        tr: "Ayarlar → Kredi Kartlarım bölümünden kartınızı ekleyin. Ekstre ve son ödeme tarihini, asgari ödemeyi, kullanılabilir limiti, taksitleri ve yaklaşan ekstreleri takip edebilirsiniz. Bu bölüm, uygulamada ülke olarak Türkiye seçiliyken görünür.",
+        en: "Add your card in Settings → My Credit Cards. You can track statement and due dates, the minimum payment, available limit, installments and upcoming statements. This section appears when the country in the app is set to Türkiye."
       },
       {
         id: 'budget',
@@ -183,7 +326,7 @@
         related: ['security', 'delete', 'backup'],
         keywords: ['ortak hesap', 'davet', 'shared account', 'joint account', 'invite', 'rol', 'role'],
         tr: 'Ortak hesaplarda bir davet kodu (QR veya bağlantı) ile diğer kullanıcıları ekleyebilirsiniz. Sahip, Yönetici, Düzenleyici ve Görüntüleyici olmak üzere 4 rol vardır; rol değişikliği ve sahiplik devri Sahip/Yönetici tarafından yapılabilir.',
-        en: 'In shared accounts, you invite other users via a code (QR or link). There are 4 roles — Owner, Admin, Editor and Viewer — and role changes or ownership transfer can be done by the Owner/Admin.'
+        en: 'In shared accounts, you invite other users via a code (QR or link). There are 4 roles - Owner, Admin, Editor and Viewer - and role changes or ownership transfer can be done by the Owner/Admin.'
       },
       {
         id: 'reports',
@@ -208,9 +351,9 @@
         question: { tr: "Bildirimleri nasıl yönetirim?", en: "How do I manage notifications?" },
         category: 'features',
         related: ['budget', 'appearance', 'onboarding'],
-        keywords: ['bildirim', 'hatırlat', 'notification', 'reminder'],
-        tr: 'Günlük hatırlatma, haftalık/aylık özet, yedekleme hatırlatması ve sabit ödeme/taksit hatırlatmaları gibi bildirimleri Ayarlar\'dan ayrı ayrı açıp kapatabilirsiniz.',
-        en: 'You can individually toggle notifications like daily reminders, weekly/monthly summaries, backup reminders and recurring payment/installment reminders from Settings.'
+        keywords: ['bildirim gelmiyor', 'bildirim kapat', 'bildirim', 'hatırlat', 'notification', 'reminder'],
+        tr: "Ayarlar → Ekran ve Görünüm bölümünde Genel Bildirimler ve Takvim Bildirimleri seçeneklerini ayrı ayrı açıp kapatabilirsiniz. Bildirim gelmiyorsa telefon ayarlarında EL Finans'a izin verildiğini kontrol edin.",
+        en: "In Settings → Display & Appearance you can turn General Notifications and Calendar Notifications on or off separately. If you receive no notifications, check that EL Finans is allowed in your phone settings."
       },
       {
         id: 'appearance',
@@ -223,12 +366,13 @@
       },
       {
         id: 'language',
+        search: { tr: "dil değiştir", en: "change language" },
         question: { tr: "Hangi dilleri destekliyor?", en: "Which languages are supported?" },
         category: 'features',
         related: ['appearance', 'platform', 'onboarding'],
-        keywords: ['dil', 'language', 'türkçe', 'ingilizce', 'almanca', 'fransızca', 'japonca', 'çince', 'japanese', 'chinese', 'brezilya'],
-        tr: 'Uygulama Türkçe, İngilizce, Almanca, Fransızca, İspanyolca, Portekizce (Portekiz ve Brezilya), İtalyanca, Japonca ve Çince (Basitleştirilmiş) olmak üzere 10 dili destekler.',
-        en: 'The app supports 10 languages: Turkish, English, German, French, Spanish, Portuguese (Portugal and Brazil), Italian, Japanese and Simplified Chinese.'
+        keywords: ['dili değiş', 'dil değiş', 'change language', 'change the language', 'dil', 'language', 'türkçe', 'ingilizce', 'almanca', 'fransızca', 'japonca', 'çince', 'japanese', 'chinese', 'brezilya'],
+        tr: "Uygulama 10 dili destekler: Türkçe, İngilizce, Almanca, Fransızca, İspanyolca, Portekizce (Portekiz ve Brezilya), İtalyanca, Japonca ve Çince (Basitleştirilmiş). Dili Ayarlar → Dil ve Para Birimi bölümünden değiştirebilirsiniz.",
+        en: "The app supports 10 languages: Turkish, English, German, French, Spanish, Portuguese (Portugal and Brazil), Italian, Japanese and Simplified Chinese. You can change the language in Settings → Language & Currency."
       },
       {
         id: 'app-lock',
@@ -241,7 +385,7 @@
       },
       {
         id: 'pin-forgot',
-        question: { tr: "PIN'imi unuttum, ne yapmalıyım?", en: 'I forgot my PIN — what now?' },
+        question: { tr: "PIN'imi unuttum, ne yapmalıyım?", en: 'I forgot my PIN - what now?' },
         category: 'security',
         related: ['device', 'backup', 'recovery'],
         keywords: ['pin unut', 'pini unuttum', 'pin kodumu unuttum', 'pin hatırlamıyorum', 'kilidi açamıyorum', 'forgot pin', 'forgot my pin', 'pin reset', 'locked out'],
@@ -259,12 +403,13 @@
       },
       {
         id: 'platform',
+        search: { tr: "tablet / ipad / iphone / android", en: "tablet / ipad / iphone / android" },
         question: { tr: "Hangi cihazlarda çalışıyor?", en: "Which devices does it run on?" },
         category: 'features',
-        related: ['language', 'appearance', 'onboarding'],
-        keywords: ['ios', 'android', 'tablet', 'hangi cihaz', 'platform'],
-        tr: 'EL Finans iOS ve Android telefonlarda kullanılabilir; tablet desteği şu an bulunmamaktadır.',
-        en: 'EL Finans is available on iOS and Android phones; tablet support is not currently available.'
+        related: ['watch', 'download', 'language'],
+        keywords: ['ipad', 'ios', 'android', 'tablet', 'hangi cihaz', 'platform'],
+        tr: "EL Finans, iOS ve Android telefon ve tabletlerde çalışır. Apple Watch ve Wear OS saatlerde özetinizi görebilir ve kayıt ekleyebilirsiniz.",
+        en: "EL Finans works on iOS and Android phones and tablets. On Apple Watch and Wear OS watches you can see your summary and add entries."
       },
       {
         id: 'download',
@@ -282,20 +427,20 @@
         id: 'onboarding',
         question: { tr: "Uygulamayı nasıl kullanmaya başlarım?", en: "How do I get started with the app?" },
         category: 'features',
-        related: ['ai', 'savings', 'notifications'],
-        keywords: ['nasıl kullan', 'başlarken', 'getting started', 'how to use', 'tanıtım turu', 'onboarding'],
-        tr: 'İlk açılışta uygulama içi 11 adımlık bir tanıtım turu sizi ilk kayıt, sabit işlem, bütçe hedefleri, yapay zekâ danışmanı ve birikim hedefi oluşturma gibi temel adımlarda yönlendirir; istediğiniz zaman kaldığınız yerden devam edebilirsiniz.',
-        en: 'On first launch, an in-app 11-step guided tour walks you through basics like your first transaction, recurring plans, budget goals, the AI advisor and creating a savings goal; you can resume it anytime.'
+        related: ['add-record', 'budget', 'savings'],
+        keywords: ['rehber', 'tour', 'guide', 'nasıl kullan', 'başlarken', 'getting started', 'how to use', 'tanıtım turu', 'onboarding'],
+        tr: "İlk açılışta 11 adımlık bir rehber sizi ilk kayıt, sabit kayıt, bütçe hedefleri ve birikim gibi temel adımlardan geçirir. Rehberi Ayarlar → Uygulama Hakkında → Rehberi Yeniden Başlat ile tekrar açabilirsiniz.",
+        en: "On first launch, an 11-step guide walks you through basics such as your first entry, recurring entries, budget goals and savings. You can open it again with Settings → About App → Restart Guide."
       },
       {
         id: 'hello',
-        keywords: ['merhaba', 'selam', 'selamlar', 'iyi günler', 'günaydın', 'hello', 'hi', 'hey'],
+        keywords: ['hallo', 'oi', 'guten tag', 'bonjour', 'salut', 'hola', 'buenos dias', 'ola', 'bom dia', 'ciao', 'buongiorno', 'こんにちは', '你好', '您好', 'merhaba', 'selam', 'selamlar', 'iyi günler', 'günaydın', 'hello', 'hi', 'hey'],
         tr: 'Merhaba! Size nasıl yardımcı olabilirim? Bir konu seçebilir ya da sorunuzu yazabilirsiniz.',
         en: 'Hello! How can I help? Pick a topic or type your question.'
       },
       {
         id: 'thanks',
-        keywords: ['teşekkür', 'teşekkürler', 'sağol', 'sağ ol', 'eyvallah', 'thanks', 'thank you'],
+        keywords: ['danke', 'vielen dank', 'merci', 'gracias', 'obrigado', 'obrigada', 'grazie', 'ありがとう', 'ありがとうございます', '谢谢', 'teşekkür', 'teşekkürler', 'sağol', 'sağ ol', 'eyvallah', 'thanks', 'thank you'],
         tr: 'Rica ederim! Başka bir sorunuz olursa buradayım.',
         en: "You're welcome! I'm here if you have another question."
       }
@@ -306,10 +451,11 @@
     var categoryMeta = {
       security: { tr: 'Güvenlik', en: 'Security' },
       premium: { tr: 'Premium', en: 'Premium' },
+      records: { tr: 'Gelir ve Gider', en: 'Income & Expenses' },
       features: { tr: 'Uygulama Özellikleri', en: 'App Features' },
       support: { tr: 'Destek', en: 'Support' }
     };
-    var categoryOrder = ['security', 'premium', 'features', 'support'];
+    var categoryOrder = ['records', 'security', 'premium', 'features', 'support'];
     var categoryEntries = {};
     qa.forEach(function (entry) {
       if (!entry.category) return;
@@ -325,6 +471,14 @@
       en: 'Hi! I can answer questions about EL Finans. Pick a topic below or just type your question:'
     };
 
+    var maybe = {
+      tr: 'Tam emin olamadım. Bunlardan birini mi soruyorsunuz?',
+      en: "I'm not quite sure. Did you mean one of these?"
+    };
+    var popularTitle = { tr: 'Sık sorulanlar', en: 'Popular questions' };
+    var topicsTitle = { tr: 'Konular', en: 'Topics' };
+    var popularIds = ['add-record', 'premium', 'security'];
+
     function normalize(text) {
       return text
         .toLocaleLowerCase('tr')
@@ -334,8 +488,9 @@
         .replace(/ü/g, 'u')
         .replace(/ö/g, 'o')
         .replace(/ç/g, 'c')
-        .replace(/â/g, 'a')
-        .replace(/[^a-z0-9\s]/g, ' ')
+        .replace(/ß/g, 'ss')
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '').normalize('NFC')
+        .replace(/[^\p{L}\p{N}\s]/gu, ' ')
         .replace(/\s+/g, ' ')
         .trim();
     }
@@ -379,7 +534,80 @@
       return editDistance(word, keyword) <= tolerance;
     }
 
+    // Metni karşılaştırma parçalarına böler; Japonca ve Çincede boşluk olmadığı için harf ikilileri kullanılır.
+    function tokens(text) {
+      var out = [];
+      normalize(text).split(' ').forEach(function (word) {
+        (word.match(/[\u3040-\u30ff\u3400-\u9fff]+|[^\u3040-\u30ff\u3400-\u9fff]+/g) || []).forEach(function (part) {
+          if (!/[\u3040-\u9fff]/.test(part)) { if (part.length > 1) out.push(part); return; }
+          for (var i = 0; i < part.length - 1; i++) {
+            // Yalnız hiraganadan oluşan ikililer çoğunlukla ektir, anlam taşımaz.
+            if (!/^[\u3040-\u309f]{2}$/.test(part.substr(i, 2))) out.push(part.substr(i, 2));
+          }
+        });
+      });
+      return out.filter(function (token, index) { return out.indexOf(token) === index; });
+    }
+
+    function sameToken(a, b) {
+      if (a === b) return true;
+      var shared = 0;
+      while (shared < a.length && a[shared] === b[shared]) shared++;
+      return shared >= 4 && shared >= Math.max(a.length, b.length) * .6;
+    }
+
+    var searchIndex = {};
+    function indexFor(lang) {
+      if (!searchIndex[lang]) {
+        searchIndex[lang] = qa.filter(function (entry) { return entry.category; }).map(function (entry) {
+          var phrases = (entry.search ? local(entry.search).split(' / ') : []).concat(local(entry.question)).map(tokens);
+          return { entry: entry, phrases: phrases, question: tokens(local(entry.question) + (entry.search ? ' ' + local(entry.search) : '')), answer: tokens(local(entry)) };
+        });
+      }
+      return searchIndex[lang];
+    }
+
+    // Etkin dildeki soru ve yanıt metinlerine göre en yakın konular; az geçen sözcük daha çok puan verir.
+    function rankTopics(query) {
+      var list = indexFor(docEl.dataset.activeLang);
+      var words = tokens(query);
+      var weights = words.map(function (word) {
+        var count = list.filter(function (item) {
+          return item.question.concat(item.answer).some(function (token) { return sameToken(word, token); });
+        }).length;
+        return count ? Math.log(1 + list.length / count) : 0;
+      });
+      return list.map(function (item) {
+        var score = 0;
+        words.forEach(function (word, index) {
+          var match = function (token) { return sameToken(word, token); };
+          if (item.question.some(match)) score += weights[index] * 2;
+          else if (item.answer.some(match)) score += weights[index];
+        });
+        // Kullanıcının yazdığı, bilinen bir ifadenin sözcüklerini içeriyorsa konu nettir.
+        var phrase = 0;
+        item.phrases.forEach(function (list) {
+          var all = list.length && list.every(function (token) {
+            return words.some(function (word) { return sameToken(word, token); });
+          });
+          if (all) phrase = Math.max(phrase, list.length / words.length);
+        });
+        return { entry: item.entry, score: score + phrase * 6 };
+      }).filter(function (item) { return item.score > 1.2; })
+        .sort(function (a, b) { return b.score - a.score; });
+    }
+
+    // Önce anahtar kelimeler, sonra etkin dildeki metinler denenir.
     function findAnswer(query) {
+      var ranked = rankTopics(query);
+      var lang = docEl.dataset.activeLang;
+      var keyword = findByKeyword(query);
+      if (keyword && (lang === 'tr' || lang === 'en' || !keyword.category)) return keyword;
+      var clear = ranked[0] && ranked[0].score >= 3 && (!ranked[1] || ranked[0].score >= ranked[1].score * 1.15);
+      return clear ? ranked[0].entry : (ranked.length ? null : keyword);
+    }
+
+    function findByKeyword(query) {
       var normalized = normalize(query);
       if (!normalized) return null;
       var queryWords = normalized.split(' ');
@@ -438,7 +666,8 @@
           '<div class="sb-head-text"><strong class="sb-title">EL Finans Asistanı</strong><span class="sb-sub sb-bot-tag">' +
             '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M9 8V5a3 3 0 0 1 6 0v3"/></svg>' +
             '<span class="sb-bot-tag-text">Otomatik yanıt botu</span></span></div>' +
-          '<button type="button" class="support-bot-close" aria-label="Kapat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>' +
+          '<button type="button" class="support-bot-close sb-restart" aria-label="Yeni sohbet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>' +
+          '<button type="button" class="support-bot-close sb-close" aria-label="Kapat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>' +
         '</div>' +
         '<div class="support-bot-body" role="log" aria-live="polite"></div>' +
         '<form class="support-bot-form">' +
@@ -460,10 +689,16 @@
     var activeSuggestions = null; // en son gösterilen öneri bloğu; yeni mesajda kaldırılır
     var transcript = []; // Çevrilebilir mesajlarda ek olarak bir metin anahtarı saklanır.
     var currentScreen = { screen: 'categories' }; // restore sırasında hangi chip seti üretilecek
+    var chatRun = 0; // yeni sohbette bekleyen yanıtlar geçersiz olur
     var visitedIds = []; // bu oturumda zaten sorulmuş konu id'leri; tekrar önerilmez
 
     function currentLang() {
-      return /^(en|pt-BR)$/.test(docEl.dataset.activeLang) ? 'en' : 'tr';
+      return docEl.dataset.activeLang === 'tr' ? 'tr' : 'en';
+    }
+
+    // {tr, en} metninin etkin dildeki karşılığı.
+    function local(value) {
+      return window.ELSite ? window.ELSite.text(value.tr, value.en) : value[currentLang()];
     }
 
     function formatTime() {
@@ -484,19 +719,20 @@
       activeSuggestions = null;
     }
 
-    function messageText(message, lang) {
+    function messageText(message) {
       var entry = byId[message.id];
       var category = categoryMeta[message.catId];
       switch (message.key) {
-        case 'entry': return entry ? entry[lang] : message.text;
-        case 'question': return entry && entry.question ? entry.question[lang] : message.text;
-        case 'greeting': return greeting[lang];
-        case 'fallback': return fallback[lang];
-        case 'category': return category ? category[lang] : message.text;
+        case 'entry': return entry ? local(entry) : message.text;
+        case 'question': return entry && entry.question ? local(entry.question) : message.text;
+        case 'greeting': return local(greeting);
+        case 'fallback': return local(fallback);
+        case 'maybe': return local(maybe);
+        case 'category': return category ? local(category) : message.text;
         case 'category-intro':
           if (!category) return message.text;
-          var label = category[lang];
-          return lang === 'en' ? 'Here are the topics under "' + label + '":' : '"' + label + '" altındaki konular:';
+          return local({ tr: '"{topic}" altındaki konular:', en: 'Here are the topics under "{topic}":' })
+            .replace('{topic}', local(category));
         default: return message.text;
       }
     }
@@ -513,7 +749,7 @@
       col.className = 'sb-col';
       var msg = document.createElement('div');
       msg.className = 'sb-msg sb-' + who;
-      msg.textContent = messageText(message, currentLang());
+      msg.textContent = messageText(message);
       var timeEl = document.createElement('span');
       timeEl.className = 'sb-time';
       timeEl.textContent = message.time || formatTime();
@@ -538,7 +774,9 @@
         '<div class="sb-col"><div class="sb-msg sb-bot sb-typing"><span></span><span></span><span></span></div></div>';
       body.appendChild(row);
       body.scrollTop = body.scrollHeight;
+      var run = chatRun;
       window.setTimeout(function () {
+        if (run !== chatRun) return;
         if (row.parentNode) row.parentNode.removeChild(row);
         callback();
       }, 550 + Math.random() * 350);
@@ -549,8 +787,7 @@
       var all = (items || []).slice();
       var actions = opts && opts.actions || [];
       if (opts && opts.withHome) {
-        var lang = currentLang();
-        all.push({ label: lang === 'en' ? '← Main topics' : '← Ana konular', onClick: renderCategoryChips, isHome: true });
+        all.push({ label: '← ' + local({ tr: 'Ana konular', en: 'Main topics' }), onClick: renderCategoryChips, isHome: true });
       }
       if (!all.length && !actions.length) return;
       var wrap = document.createElement('div');
@@ -562,6 +799,12 @@
         wrap.appendChild(actionRow);
       }
       all.forEach(function (item) {
+        if (item.title) {
+          var title = document.createElement('span');
+          title.className = 'sb-chip-title';
+          title.textContent = item.title;
+          wrap.appendChild(title);
+        }
         var chip = document.createElement('button');
         chip.type = 'button';
         chip.className = 'sb-chip' + (item.isHome ? ' sb-chip-home' : '');
@@ -577,7 +820,7 @@
     function createActionChip(action) {
       var chip = document.createElement(action.href ? 'a' : 'button');
       chip.className = 'sb-chip sb-chip-link';
-      chip.textContent = action.label[currentLang()];
+      chip.textContent = local(action.label);
       if (action.href) chip.href = actionHref(action.href);
       else chip.type = 'button';
       if (action.external) {
@@ -623,12 +866,11 @@
     // related id listesinden chip tanımları üretir (askEntry'e bağlı).
     // Bu oturumda zaten sorulmuş konular tekrar önerilmez.
     function chipsForRelated(relatedIds, excludeId) {
-      var lang = currentLang();
       return (relatedIds || [])
         .map(function (id) { return byId[id]; })
         .filter(function (e) { return e && e.id !== excludeId && visitedIds.indexOf(e.id) === -1; })
         .map(function (relEntry) {
-          return { label: relEntry.question[lang], onClick: function () { askEntry(relEntry); } };
+          return { label: local(relEntry.question), onClick: function () { askEntry(relEntry); } };
         });
     }
 
@@ -669,12 +911,14 @@
     }
 
     function refreshStrings() {
-      var lang = currentLang();
-      toggle.setAttribute('aria-label', lang === 'en' ? 'Support assistant' : 'Destek asistanı');
-      panel.setAttribute('aria-label', lang === 'en' ? 'Support assistant' : 'Destek asistanı');
-      titleEl.textContent = lang === 'en' ? 'EL Finans Assistant' : 'EL Finans Asistanı';
-      botTagEl.textContent = lang === 'en' ? 'Automated reply bot' : 'Otomatik yanıt botu';
-      input.setAttribute('placeholder', lang === 'en' ? 'Type your question…' : 'Sorunuzu yazın…');
+      toggle.setAttribute('aria-label', local({ tr: 'Destek asistanı', en: 'Support assistant' }));
+      panel.setAttribute('aria-label', local({ tr: 'Destek asistanı', en: 'Support assistant' }));
+      titleEl.textContent = local({ tr: 'EL Finans Asistanı', en: 'EL Finans Assistant' });
+      botTagEl.textContent = local({ tr: 'Otomatik yanıt botu', en: 'Automated reply bot' });
+      root.querySelector('.sb-close').setAttribute('aria-label', local({ tr: 'Kapat', en: 'Close' }));
+      root.querySelector('.sb-restart').setAttribute('aria-label', local({ tr: 'Yeni sohbet', en: 'New chat' }));
+      root.querySelector('.sb-send').setAttribute('aria-label', local({ tr: 'Gönder', en: 'Send' }));
+      input.setAttribute('placeholder', local({ tr: 'Sorunuzu yazın…', en: 'Type your question…' }));
     }
 
     function ask(text) {
@@ -687,30 +931,40 @@
         if (match) {
           replyToEntry(match);
         } else {
-          addMessage({ who: 'bot', key: 'fallback' });
-          setScreen({ screen: 'fallback' });
+          var near = rankTopics(trimmed).slice(0, 3).map(function (item) { return item.entry.id; });
+          addMessage({ who: 'bot', key: near.length ? 'maybe' : 'fallback' });
+          setScreen(near.length ? { screen: 'maybe', ids: near } : { screen: 'fallback' });
         }
       });
     }
 
     // Ekran durumundan aksiyonları ve takip çiplerini yeniden üretir.
     function renderChipsForScreen(screen) {
-      var lang = currentLang();
       if (screen.screen === 'category') {
         renderChips((categoryEntries[screen.catId] || [])
           .filter(function (entry) { return visitedIds.indexOf(entry.id) === -1; })
           .map(function (entry) {
-            return { label: entry.question[lang], onClick: function () { askEntry(entry); } };
+            return { label: local(entry.question), onClick: function () { askEntry(entry); } };
           }), { withHome: true });
       } else if (screen.screen === 'entry') {
         var entry = byId[screen.entryId];
         renderChips(entry ? chipsForRelated(entry.related, entry.id) : [], { withHome: true, actions: entry && entry.actions });
+      } else if (screen.screen === 'maybe') {
+        renderChips((screen.ids || []).map(function (id) { return byId[id]; }).filter(Boolean).map(function (entry) {
+          return { label: local(entry.question), onClick: function () { askEntry(entry); } };
+        }), { withHome: true, actions: [supportFormAction] });
       } else if (screen.screen === 'fallback') {
         renderChips([], { withHome: true, actions: contactActions });
       } else {
-        renderChips(categoryOrder.map(function (catId) {
-          return { label: categoryMeta[catId][lang], onClick: function () { openCategory(catId); } };
-        }));
+        var popular = popularIds.filter(function (id) { return visitedIds.indexOf(id) === -1; }).map(function (id) {
+          return { label: local(byId[id].question), onClick: function () { askEntry(byId[id]); } };
+        });
+        if (popular.length) popular[0].title = local(popularTitle);
+        var topics = categoryOrder.map(function (catId) {
+          return { label: local(categoryMeta[catId]), onClick: function () { openCategory(catId); } };
+        });
+        topics[0].title = local(topicsTitle);
+        renderChips(popular.concat(topics));
       }
     }
 
@@ -755,7 +1009,17 @@
     toggle.addEventListener('click', function () {
       if (root.classList.contains('open')) closePanel(); else openPanel();
     });
-    root.querySelector('.support-bot-close').addEventListener('click', closePanel);
+    root.querySelector('.sb-close').addEventListener('click', closePanel);
+    root.querySelector('.sb-restart').addEventListener('click', function () {
+      chatRun++;
+      transcript = [];
+      visitedIds = [];
+      activeSuggestions = null;
+      body.textContent = '';
+      addMessage({ who: 'bot', key: 'greeting' });
+      renderCategoryChips();
+      input.focus();
+    });
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && root.classList.contains('open')) closePanel();
     });

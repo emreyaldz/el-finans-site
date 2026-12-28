@@ -1,0 +1,122 @@
+<div class="legal-intro"><p>Esta política explica cómo EL Finans trata los datos en las funciones de cuenta, nube personal cifrada, cuentas compartidas, IA, publicidad y diagnóstico.</p></div>
+      <div class="legal-block">
+        <h2>Uso sin cuenta y cuenta Premium</h2>
+        <p>Las funciones básicas de ingresos, gastos, presupuestos y ahorro pueden usarse localmente sin crear una cuenta EL Finans; no se solicita identificador ni correo.</p>
+        <p>Premium requiere iniciar sesión. La cuenta vincula al usuario correcto la verificación de compras, derechos de suscripción e IA, copias cifradas, permisos de cuentas compartidas y recuperación entre dispositivos. EL Finans no guarda tarjetas ni credenciales bancarias.</p>
+      </div>
+      <div class="legal-block">
+        <h2>Datos recopilados y tratados</h2>
+        <p>Según las funciones usadas, pueden tratarse:</p>
+        <ul>
+          <li>Datos financieros: ingresos, gastos, deudas, categorías, importes, divisas, fechas, cuentas, presupuestos, planes, objetivos y activos.</li>
+          <li>Contenido: notas, descripciones, nombres de cuenta y texto libre.</li>
+          <li>Fotos/documentos: contenido elegido para escaneo, tratado temporalmente.</li>
+          <li>Cuenta/membresía: ID, correo, nombre visible, proveedor de acceso, imagen, membresía, rol, invitaciones y accesos compartidos. También se registran los ajustes de acceso y visibilidad de los ahorros compartidos para cada miembro.</li>
+          <li>Compras: producto, estado/duración, ID de transacción, verificación y movimientos de créditos IA; la tienda procesa el pago.</li>
+          <li>Técnica/diagnóstico: error, traza, dispositivo/SO, versión y contexto depurado.</li>
+          <li>Publicidad: IP, ubicación aproximada inferida, interacciones, diagnóstico e identificadores.</li>
+          <li>Preferencias/seguridad: idioma, tema, divisa, notificaciones, PIN/biometría y copias.</li>
+          <li>Seguimiento de tarjetas: banco, últimos 4 dígitos, límite, saldo inicial, día de corte y plazo de pago que introduces en Mis tarjetas de crédito. Nunca se solicitan ni guardan el número completo, el CVV ni contraseñas bancarias.</li>
+          <li>Dirección IP: se trata en nuestro servidor al obtener los tipos de cambio y durante la transferencia entre dispositivos, para evitar un uso excesivo. Los registros guardados con este fin se eliminan en unos 2 días.</li>
+          <li>Mensajes de soporte: tu nombre (si lo indicas), tu correo electrónico y tu mensaje cuando nos escribes. Si escribes desde la app, se añaden al mensaje las versiones de la app, de la actualización y del sistema operativo; puedes borrar esta información antes de enviarlo.</li>
+        </ul>
+      </div>
+      <div class="legal-block">
+        <h2>Finalidades del tratamiento</h2>
+        <p>Los datos se tratan para prestar funciones financieras; gestionar cuenta, Premium y compras; ofrecer sincronización, copia y recuperación opcionales; operar cuentas compartidas; generar análisis de IA iniciados por el usuario; mostrar anuncios en la versión gratuita; prevenir fraude y abuso; diagnosticar errores y mantener seguridad y continuidad. Los datos financieros personales no se venden, alquilan ni usan para segmentación publicitaria.</p>
+      </div>
+      <div class="legal-block">
+        <h2>Almacenamiento y seguridad</h2>
+        <p>Los datos financieros personales se cifran en el dispositivo con AES-256-GCM. En sincronización o copia cloud personal se cifran antes de enviarse a Supabase; las claves en claro no van al servidor. Para que los datos se abran tras reinstalar o en un teléfono nuevo con la misma cuenta de Google o Apple, la clave cloud también se guarda en la copia de seguridad cifrada de extremo a extremo de la plataforma (Google Block Store en Android, Llavero de iCloud en iPhone); no se envía a los servidores de EL Finans. Si se crea un Código de recuperación de emergencia, Supabase guarda solo un sobre cifrado de la clave cloud; ni el código ni la clave en claro salen del dispositivo.</p>
+        <p>Las copias .elfb locales y cloud están cifradas, la transferencia usa HTTPS/TLS y los secretos de servidor no se incluyen en la aplicación.</p>
+        <p>Los informes de Excel y PDF y las copias de seguridad manuales .elfb que exporte se escriben en la carpeta temporal de la aplicación solo para compartirlos. Estos archivos se eliminan en la siguiente exportación o al iniciar la aplicación. Los informes no se cifran. Una vez compartidos, su protección es responsabilidad suya. Las copias manuales requieren una contraseña de al menos 8 caracteres.</p>
+        <p>La aplicación del reloj funciona en Apple Watch con un iPhone o en Wear OS con un teléfono Android. Los nombres de tus cuentas no archivadas (incluidas las cuentas compartidas), los ingresos, los gastos y el saldo de este mes, los pagos de los próximos 30 días (nombre, fecha, importe) y las categorías de ingresos y gastos se transfieren del teléfono al reloj. Los registros que añades en el reloj (ingresos y gastos) se envían al teléfono. Apple Watch usa la conexión de Apple con el reloj. Wear OS usa la conexión de datos Wear OS de Google por Bluetooth o, si el reloj está lejos del teléfono, a través de los servidores de Google. Según Google, las transferencias de Wear OS se cifran de extremo a extremo. Apple transcribe lo que dices al añadir registros por voz en Apple Watch o al usar comandos de Siri. Siri solo está disponible en dispositivos Apple. En Wear OS, el servicio de reconocimiento de voz del reloj (normalmente el de Google) transcribe lo que dices. La aplicación no graba audio. Solo procesa el texto resultante y lo guarda en la nota. La aplicación del reloj no se conecta a los servidores de EL Finans. Los registros que llegan al teléfono se tratan como tus demás registros. La copia del reloj y los registros pendientes de guardar están protegidos por la protección de archivos del propio dispositivo, no por el cifrado AES-256-GCM de la aplicación. En el reloj no se solicita el bloqueo de EL Finans. Si el bloqueo de la aplicación está activado, los importes no se envían al reloj de forma predeterminada. Puedes cambiarlo en Ajustes → Seguridad. Aunque los importes estén ocultos, los nombres de las cuentas y los nombres y fechas de los pagos siguen visibles en el reloj.</p>
+      </div>
+      <div class="legal-block">
+        <h2>Sincronización, copia y recuperación cloud</h2>
+        <p>El usuario conectado puede activar sincronización y copias manuales o programadas. Para un cambio previsto se usa Transferencia de dispositivo; si el anterior no está disponible, un Código de recuperación de emergencia guardado; también puede restaurarse una copia .elfb manual con contraseña. Con la misma cuenta de Google o Apple, los datos cloud personales suelen abrirse solos tras reinstalar o en un teléfono nuevo. Si la copia de la plataforma no se puede usar (p. ej., al cambiar entre Android e iPhone o con la copia desactivada) y se pierden dispositivo, código y copia, los datos cloud personales anteriores no pueden recuperarse por el diseño de conocimiento cero.</p>
+        <p>El paquete de transferencia se cifra en el dispositivo y se guarda temporalmente en Supabase Storage privado. La sesión vence en 15 minutos; metadatos técnicos limitados se conservan brevemente por seguridad y limpieza.</p>
+        <p>En la nube se conserva como máximo una copia de seguridad al día y hasta 30 en total. Las más antiguas se eliminan automáticamente.</p>
+        <p>La sincronización personal puede desactivarse en Ajustes → Gestión de datos → Sincronización personal; al hacerlo eliges borrar o conservar la copia en la nube. Las cuentas compartidas siempre se sincronizan para que los miembros colaboren.</p>
+      </div>
+      <div class="legal-block">
+        <h2>Cuentas compartidas</h2>
+        <p>Transacciones, planes recurrentes, categorías y actualizaciones se guardan en Supabase como JSONB sin cifrar para que miembros autorizados puedan verlas y sincronizarlas. Es una excepción expresa, separada de las copias personales cifradas. No son públicas: se protegen mediante Row Level Security, membresía y roles de propietario/administrador.</p>
+        <p>Los ahorros compartidos están desactivados por defecto en cada cuenta compartida. El propietario de la cuenta puede activarlos. Al hacerlo, los activos de la cuenta (nombre, tipo, cantidad y lotes de compra con fechas y precios de compra) y los objetivos de ahorro (título, importe objetivo, importe actual, depósitos y retiros) se sincronizan sin cifrar en Supabase, al igual que los demás datos de la cuenta compartida, para que los miembros autorizados puedan consultarlos.</p>
+        <p>El propietario y los administradores cuyos permisos no haya limitado pueden definir el nivel de acceso de cada miembro (sin acceso, solo lectura o edición) y seleccionar individualmente los activos y objetivos que este puede ver. Estos ajustes se guardan en el servidor. Los elementos retirados mediante «Quitar de los ahorros» se eliminan de la copia compartida y se retiran de los dispositivos de los miembros en la siguiente sincronización.</p>
+        <p>Al añadir datos acepta que otros miembros autorizados los vean. El propietario gestiona miembros y puede borrar la cuenta definitivamente. La salida de un miembro no elimina automáticamente los datos que conservan los demás.</p>
+      </div>
+      <div class="legal-block">
+        <h2>Funciones de inteligencia artificial</h2>
+        <p>La IA solo funciona cuando el usuario la inicia y presta consentimiento explícito separado. Las solicitudes pasan por una Supabase Edge Function autenticada a Google Gemini API. Según la función pueden enviarse:</p>
+        <ul>
+          <li>Entrada rápida: texto introducido, lista de categorías, fecha actual, divisa base, tipos de cambio y tipo, importe, divisa, categoría y nota de las últimas 8 operaciones.</li>
+          <li>Escaneo de recibos o documentos: foto o documento seleccionado, indicación introducida, lista de categorías, fecha actual y divisa base.</li>
+          <li>Asesor financiero: totales y resúmenes mensuales de ingresos y gastos, principales categorías, planes recurrentes, objetivos de ahorro, nombres de los activos con su cantidad, valor actual y ganancia o pérdida, reserva total y límites presupuestarios por categoría junto con el gasto del mes seleccionado.</li>
+          <li>Buscador de ahorro: resúmenes de gastos del período, principales categorías y comercios identificados a partir de las notas de las operaciones, suscripciones y pagos fijos, límites presupuestarios superados o próximos a alcanzarse y, cuando se utilizan, filtros activos de la pantalla de operaciones (categoría, cuenta y texto de búsqueda). Para un solo mes se envían la categoría, el importe y la nota de hasta los 40 gastos de mayor importe. Los demás se envían como un total.</li>
+        </ul>
+        <p>EL Finans no usa el contenido para publicidad. Las solicitudes de IA se procesan con el servicio de pago de la API de Gemini de Google. En este servicio, Google no usa el contenido enviado ni las respuestas para mejorar sus productos o modelos. Google puede guardar registros limitados de seguridad/abuso. IA solo para mayores de 18; el consentimiento se revoca en Ajustes.</p>
+        <p>Su consentimiento de IA y su retirada (versión y fechas) se guardan en el servidor con su cuenta; al retirarlo se detienen las transferencias de IA en todos sus dispositivos. El registro se borra al eliminar la cuenta.</p>
+      </div>
+      <div class="legal-block">
+        <h2>Compras dentro de la aplicación</h2>
+        <p>Las suscripciones Premium y paquetes de créditos IA se procesan por Apple App Store o Google Play. Recibo o token se verifican en servidor con la tienda; producto, ID, resultado y derechos se vinculan a la cuenta EL Finans. EL Finans no recibe ni almacena datos de tarjeta o banco.</p>
+      </div>
+      <div class="legal-block">
+        <h2>Publicidad y opciones de privacidad</h2>
+        <p>La versión gratuita puede mostrar banners o anuncios con recompensa. Google Mobile Ads SDK puede tratar automáticamente IP, ubicación aproximada inferida, interacciones, diagnósticos e identificadores para entrega, medición, seguridad y fraude. EL Finans solicita anuncios no personalizados y no envía registros financieros, correo, notas o historial de compra a AdMob para segmentar.</p>
+        <p>Cuando la ley regional lo exige, consentimiento u opciones se obtienen mediante Google User Messaging Platform y pueden revisarse en Ajustes → Privacidad e información legal.</p>
+      </div>
+      <div class="legal-block">
+        <h2>Informes de errores y fallos</h2>
+        <p>Producción usa Sentry para vigilar estabilidad y corregir errores. Pueden enviarse mensaje, traza, dispositivo/SO, versión y contexto técnico. Antes se ocultan importes financieros, correos, tokens, cabeceras de autorización y campos sensibles conocidos. Sentry no crea perfiles publicitarios.</p>
+      </div>
+      <div class="legal-block">
+        <h2>Servicios de terceros</h2>
+        <p>La aplicación puede usar:</p>
+        <ul>
+          <li>Supabase: autenticación, base de datos, sincronización, copias, Storage y funciones.</li>
+          <li>Acceso Google/Apple: si se elige.</li>
+          <li>Google Gemini API: análisis iniciado por el usuario con consentimiento.</li>
+          <li>Apple App Store/Google Play: compras, suscripciones y verificación.</li>
+          <li>Google AdMob/User Messaging Platform: anuncios y privacidad.</li>
+          <li>Sentry: diagnóstico depurado.</li>
+          <li>Truncgil, Altınkaynak, Frankfurter y Binance: datos de mercado obtenidos por servidor Supabase; no reciben IP del usuario ni datos financieros.</li>
+          <li>Expo (EAS Update): descarga de actualizaciones; trata IP, plataforma y versión de la app/actualización, sin datos financieros.</li>
+        </ul>
+      </div>
+      <div class="legal-block">
+        <h2>Conservación y eliminación</h2>
+        <p>Los datos del dispositivo permanecen hasta que el usuario o los datos de la app los eliminen. Sincronización y copias personales, perfil y sobre de recuperación permanecen hasta borrar datos o cuenta. Registros de compra y seguridad pueden conservarse por contrato, verificación, fraude y ley. Datos compartidos pueden seguir hasta que el propietario borre la cuenta. Paquetes de transferencia son breves; registros técnicos se limpian después. Los datos de Sentry, AdMob, tiendas y Gemini siguen sus reglas vigentes.</p>
+        <p>Eliminar la cuenta borra datos Supabase asociados, copias privadas y la clave cloud del dispositivo. Registros limitados anonimizados o legalmente exigidos pueden quedar hasta fin del plazo.</p>
+        <p>Eliminar los datos locales borra solo los datos de la aplicación en este teléfono; la sesión de EL Finans permanece abierta. No elimina los registros ni las copias de seguridad en la nube, la pertenencia a cuentas compartidas ni tu cuenta de EL Finans. Al reanudarse la sincronización, los registros de la nube pueden volver a este teléfono. Para eliminar los datos de la nube o tu cuenta, utiliza la acción de eliminación independiente correspondiente en la aplicación.</p>
+        <p>Al eliminar los datos locales, el resumen de tu Apple Watch o reloj Wear OS se restablece cuando el reloj se conecta al teléfono. Los registros añadidos en el reloj que aún no han llegado al teléfono pueden añadirse más tarde. Para eliminar todos los datos de EL Finans del reloj, elimina la aplicación del reloj.</p>
+      </div>
+      <div class="legal-block">
+        <h2>Derechos del usuario</h2>
+        <p>En la app se pueden borrar datos locales, restablecer cloud, retirar consentimiento IA o eliminar cuenta. Solicitudes de acceso, rectificación, supresión, portabilidad, limitación u oposición: <a href="mailto:support@elfinans.com">support@elfinans.com</a>.</p>
+        <ul>
+          <li>Usuarios del EEE ejercen derechos RGPD.</li>
+          <li>Usuarios de EE. UU./California, derechos estatales aplicables.</li>
+          <li>Usuarios de Türkiye consultan el aviso KVKK de la app.</li>
+          <li>Los usuarios de Brasil pueden ejercer conforme a la LGPD los derechos de confirmación del tratamiento, acceso, rectificación, anonimización, bloqueo o supresión, portabilidad, información sobre intercambios, retirada del consentimiento y petición ante la ANPD. Los sistemas de proveedores como Supabase, Google, Apple y Sentry pueden estar fuera de Brasil; las transferencias internacionales se limitan a las condiciones y garantías aplicables de la LGPD.</li>
+        </ul>
+      </div>
+      <div class="legal-block">
+        <h2>Límite de edad y privacidad infantil</h2>
+        <p>EL Finans no se dirige a menores. Cuenta, Premium e IA son para mayores de 18. Los menores no deben usar IA ni enviarle contenido. Si se trataron datos de un menor por error, solicite su eliminación en <a href="mailto:support@elfinans.com">support@elfinans.com</a>.</p>
+      </div>
+      <div class="legal-block">
+        <h2>Cambios de la política</h2>
+        <p>La política se actualiza si cambian tratamientos o terceros. La versión vigente se publica en la app y elfinans.com. Ante cambios importantes aumenta la versión legal, se informa de nuevo y, cuando corresponda, se pide nueva aceptación o consentimiento.</p>
+      </div>
+      <div class="legal-block">
+        <h2>Contacto</h2>
+        <p>Para privacidad, solicitudes o reclamaciones:</p>
+        <p>Responsable del tratamiento: Emre Yaldız<br>Correo: <a href="mailto:support@elfinans.com">support@elfinans.com</a><br>Web: <a href="https://elfinans.com">https://elfinans.com</a></p>
+      </div>
+      <div class="legal-block">
+        <h2>Respuestas de IA y créditos</h2>
+        <p>Para recuperar el mismo resultado tras un fallo de conexión, el texto de una respuesta de IA correcta puede guardarse cifrado en el servidor y recuperarse durante 24 horas. El servidor puede descifrarlo; esto difiere del cifrado en el dispositivo de tu copia personal en la nube. Con la limpieza normal, la respuesta se elimina en aproximadamente 25 horas como máximo. Los textos de entrada, fotos y documentos no se incluyen en este registro de recuperación. El identificador de solicitud, hash del contenido, estado, origen del crédito y fechas se conservan hasta eliminar la cuenta para evitar cargos duplicados.</p>
+        <p>Al iniciar el proceso se reserva un crédito, que se libera si se confirma el fallo. Si el resultado es incierto tras una desconexión o un tiempo de espera agotado, no hay reembolso automático; debe revisarse el estado. Reintentar con el mismo identificador no consume un segundo crédito.</p>
+      </div>

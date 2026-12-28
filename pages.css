@@ -1,8 +1,6 @@
 /* ═══ Sayfa başlığı ═══ */
-.subpage section[data-lang] { display: none; }
-html[data-active-lang='tr'] .subpage section[data-lang='tr'],
-html[data-active-lang='en'] .subpage section[data-lang='en'],
-html[data-active-lang='pt-BR'] .subpage section[data-lang='pt-BR'] { display: block; }
+html:not(.lang-ready) .subpage section[data-lang]:not([data-lang='tr']),
+.subpage section[data-lang][hidden] { display: none; }
 
 .page-hero, .error-stage { position: relative; isolation: isolate; }
 .page-hero {
@@ -444,3 +442,4 @@ html.embed-policy { scroll-padding-top: 0; }
   .privacy-reader-foot { align-items: stretch; flex-direction: column; gap: 8px; }
   .privacy-accept { width: 100%; }
 }
+html:not(:lang(tr)) .error-translation { display: none; }

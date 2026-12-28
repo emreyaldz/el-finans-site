@@ -27,10 +27,9 @@
         const name = form.elements.namedItem('name').value.trim();
         const email = form.elements.namedItem('email').value.trim();
         const message = form.elements.namedItem('message').value.trim();
-        const english = form.closest('section[data-lang="en"]') !== null;
-        const subject = (english ? 'EL Finans Support' : 'EL Finans Destek') + (name ? ' - ' + name : '');
-        const body = message + '\n\n' + (english ? 'Name: ' : 'Ad Soyad: ') + name
-          + '\n' + (english ? 'Email: ' : 'E-posta: ') + email;
+        const subject = site.text('EL Finans Destek', 'EL Finans Support') + (name ? ' - ' + name : '');
+        const body = message + '\n\n' + site.text('Ad Soyad', 'Full Name') + ': ' + name
+          + '\n' + site.text('E-posta', 'Email') + ': ' + email;
         location.href = 'mailto:support@elfinans.com?subject=' + encodeURIComponent(subject)
           + '&body=' + encodeURIComponent(body);
       });
@@ -48,9 +47,11 @@
       site.closeOverlay(reader, opener);
     }
 
-    document.querySelectorAll('.contact-form .privacy-modal-link').forEach(function (link) {
-      link.setAttribute('aria-haspopup', 'dialog');
-      link.addEventListener('click', function (event) {
+    // Dil değişince bağlantı yeniden oluşur; bu yüzden tıklama formdan dinlenir.
+    document.querySelectorAll('.contact-form').forEach(function (form) {
+      form.addEventListener('click', function (event) {
+        const link = event.target.closest('.privacy-modal-link');
+        if (!link) return;
         if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
         opener = link;
@@ -128,7 +129,7 @@
     let pinned = null;
     let frame = null;
 
-    sections.forEach(function (section) {
+    function addSection(section) {
       const lang = section.dataset.lang;
       const items = Array.from(section.querySelectorAll('.legal-block h2'), function (heading, index) {
         const block = heading.closest('.legal-block');
@@ -140,7 +141,8 @@
         return { block, link };
       });
       entriesByLang.set(lang, items);
-    });
+    }
+    sections.forEach(addSection);
 
     function setCurrent(entry) {
       if (current === entry) return;
@@ -186,6 +188,9 @@
       if (current) current.link.removeAttribute('aria-current');
       current = null;
       pinned = null;
+      // Diğer dillerin bölümü sonradan yüklenir.
+      const added = !entriesByLang.has(lang) && document.querySelector('.legal-content section[data-lang="' + lang + '"]');
+      if (added) addSection(added);
       entries = entriesByLang.get(lang) || [];
       list.replaceChildren(...entries.map(function (entry) { return entry.link; }));
       list.scrollTop = 0;

@@ -1,4 +1,4 @@
-/* EL Finans — cookie consent and Google Analytics loader.
+/* EL Finans - cookie consent and Google Analytics loader.
  *
  * Google Analytics loads ONLY after the visitor accepts analytics cookies.
  * Rejecting (or not choosing) sends nothing to Google. The choice is kept for
@@ -86,6 +86,7 @@
     el.setAttribute('role', 'dialog');
     el.setAttribute('aria-live', 'polite');
     el.setAttribute('aria-label', 'Çerez tercihleri');
+    el.setAttribute('data-label-en', 'Cookie preferences');
     el.hidden = true;
     el.innerHTML =
       '<p class="cookie-banner-text" data-en="We use Google Analytics cookies to understand how the site is used, only with your consent. Necessary storage (language preference) is always on. ' +

@@ -135,7 +135,7 @@
       button.className = 'icon-button rail-arrow';
       button.dataset.labelTr = turkish;
       button.dataset.labelEn = english;
-      button.setAttribute('aria-label', site.lang() === 'tr' ? turkish : english);
+      button.setAttribute('aria-label', site.text(turkish, english));
       button.setAttribute('aria-controls', rail.id);
       button.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
       button.addEventListener('click', function () { move(direction); });
@@ -180,10 +180,24 @@
   const railButtonUpdates = Array.from(document.querySelectorAll('[data-rail]'), setupRail);
 
   // ── Galerinin büyütülmüş görüntüsü ──
-  function openShot(shot) {
-    shotOpener = shot;
+  const modalCount = shotModal.querySelector('.shot-modal-count');
+  let shotIndex = 0;
+
+  function showShot(index) {
+    shotIndex = (index + shots.length) % shots.length;
+    const shot = shots[shotIndex];
     modalImage.alt = shot.querySelector('img').alt;
     modalImage.src = shot.dataset.full;
+    modalCount.textContent = (shotIndex + 1) + ' / ' + shots.length;
+    // Komşu görüntüler önceden iner; geçişte bekleme olmaz.
+    [1, -1].forEach(function (step) {
+      new Image().src = shots[(shotIndex + step + shots.length) % shots.length].dataset.full;
+    });
+  }
+
+  function openShot(shot) {
+    shotOpener = shot;
+    showShot(shots.indexOf(shot));
     site.openOverlay(shotModal, modalClose);
   }
 
@@ -193,6 +207,25 @@
     shotOpener = null;
   }
 
+  shotModal.querySelector('.shot-modal-prev').addEventListener('click', function () { showShot(shotIndex - 1); });
+  shotModal.querySelector('.shot-modal-next').addEventListener('click', function () { showShot(shotIndex + 1); });
+  shotModal.addEventListener('keydown', function (event) {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    showShot(shotIndex + (event.key === 'ArrowLeft' ? -1 : 1));
+  });
+  // Telefonda parmakla da geçilir.
+  let swipeStart = null;
+  shotModal.addEventListener('touchstart', function (event) {
+    swipeStart = event.touches.length === 1 ? { x: event.touches[0].clientX, y: event.touches[0].clientY } : null;
+  }, { passive: true });
+  shotModal.addEventListener('touchend', function (event) {
+    if (!swipeStart) return;
+    const x = event.changedTouches[0].clientX - swipeStart.x;
+    const y = event.changedTouches[0].clientY - swipeStart.y;
+    swipeStart = null;
+    if (Math.abs(x) > 45 && Math.abs(x) > Math.abs(y) * 1.5) showShot(shotIndex + (x > 0 ? -1 : 1));
+  }, { passive: true });
   modalClose.addEventListener('click', closeShot);
   shotModal.addEventListener('click', function (event) {
     if (event.target === shotModal) closeShot();
@@ -205,9 +238,7 @@
   // ── Hero kamerası ve paralaks ──
   const heroPointer = { x: 0, y: 0, toX: 0, toY: 0 };
   const bankCard = heroParallax.querySelector('.bank-card');
-  const coins = Array.from(heroParallax.querySelectorAll('.coin'));
   const chips = Array.from(heroParallax.querySelectorAll('.float-chip'));
-  const coinDepths = [105, -39];
   const chipDepths = [136, 102, 164];
   let lastHeroMotion = '';
   let heroClock = 0;
@@ -242,13 +273,6 @@
     style(bankCard, '--card-z', (-110 - 260 * p) + 'px');
     style(bankCard, '--card-roll', (15 + 24 * p) + 'deg');
     bankCard.style.opacity = 1 - p * .97;
-    coins.forEach(function (coin, index) {
-      const direction = index === 0 ? -1 : 1;
-      style(coin, '--coin-x', (x * 18 - direction * 92 * p) + 'px');
-      style(coin, '--coin-y', (y * 13 + direction * 85 * p) + 'px');
-      style(coin, '--coin-z', (coinDepths[index] - (280 - index * 55) * p) + 'px');
-      coin.style.opacity = 1 - p * .97;
-    });
     chips.forEach(function (chip, index) {
       const direction = index === 0 ? -1 : 1;
       const depth = mobile.matches ? 66 : chipDepths[index];
@@ -623,10 +647,9 @@
 
   function syncHighlightPlaybackLabel() {
     const data = highlightPlayback.dataset;
-    const turkish = site.lang() === 'tr';
     const label = highlightState.paused
-      ? (turkish ? data.labelPlayTr : data.labelPlayEn)
-      : (turkish ? data.labelTr : data.labelEn);
+      ? site.text(data.labelPlayTr, data.labelPlayEn)
+      : site.text(data.labelTr, data.labelEn);
     highlightPlayback.setAttribute('aria-label', label);
   }
 
@@ -849,6 +872,7 @@
   const aiDate = aiResult.querySelector('.ai-date');
   const aiAmount = aiResult.querySelector('.ai-amount');
   const aiType = aiResult.querySelector('.ai-type-label');
+  // Türkçe ve İngilizce burada, diğer diller lang/<dil>.json içindeki @ai alanındadır.
   const phrases = {
     tr: [
       { text: 'Markete 450 TL', marks: { category: 'Markete', amount: '450 TL' }, amount: 450, category: 'Market', date: 'Bugün', type: 'expense', icon: 'cart' },
@@ -856,15 +880,12 @@
       { text: 'Dün akşam yemeği 1.250 TL', marks: { date: 'Dün', category: 'yemeği', amount: '1.250 TL' }, amount: 1250, category: 'Restoran', date: 'Dün', type: 'expense', icon: 'dining' }
     ],
     en: [
-      { text: '450 TL groceries', marks: { amount: '450 TL', category: 'groceries' }, amount: 450, category: 'Groceries', date: 'Today', type: 'expense', icon: 'cart' },
-      { text: 'Salary received 85,000 TL', marks: { category: 'Salary', amount: '85,000 TL' }, amount: 85000, category: 'Salary', date: 'Today', type: 'income', icon: 'wallet' },
-      { text: 'Dinner last night 1,250 TL', marks: { category: 'Dinner', date: 'last night', amount: '1,250 TL' }, amount: 1250, category: 'Dining', date: 'Yesterday', type: 'expense', icon: 'dining' }
+      { text: '$45 groceries', marks: { amount: '$45', category: 'groceries' }, amount: 45, category: 'Groceries', date: 'Today', type: 'expense', icon: 'cart' },
+      { text: 'Salary received $4,200', marks: { category: 'Salary', amount: '$4,200' }, amount: 4200, category: 'Salary', date: 'Today', type: 'income', icon: 'wallet' },
+      { text: 'Dinner last night $62', marks: { category: 'Dinner', date: 'last night', amount: '$62' }, amount: 62, category: 'Dining', date: 'Yesterday', type: 'expense', icon: 'dining' }
     ]
   };
-  const aiTypeLabels = { tr: { expense: 'Gider', income: 'Gelir' }, en: { expense: 'Expense', income: 'Income' } };
-  const aiFormatters = { tr: new Intl.NumberFormat('tr-TR'), en: new Intl.NumberFormat('en-US') };
   const aiDateOptions = { day: '2-digit', month: '2-digit', year: 'numeric' };
-  const aiDateFormatters = { tr: new Intl.DateTimeFormat('tr-TR', aiDateOptions), en: new Intl.DateTimeFormat('en-US', aiDateOptions) };
   const aiCharacterDuration = 52;
   const aiEraseDuration = 20;
   const aiAmountDelay = 300;
@@ -877,7 +898,10 @@
     ['exit', 350]
   ];
 
-  let aiLang;
+  let aiPhrases;
+  let aiCurrency;
+  let aiNumber;
+  let aiDay;
   let aiPhrase;
   let aiIndex = -1;
   let aiStages;
@@ -901,7 +925,7 @@
     if (amount === aiCount) return;
     aiCount = amount;
     const sign = aiPhrase.type === 'income' ? '+' : '−';
-    setAiText(aiAmount, sign + '₺' + aiFormatters[aiLang].format(amount));
+    setAiText(aiAmount, sign + aiCurrency + aiNumber.format(amount));
   }
 
   function showAiMarks() {
@@ -940,7 +964,7 @@
     aiElapsed = 0;
     aiCount = -1;
     aiModeMixStart = aiModeMix;
-    aiPhrase = phrases[aiLang][receipt ? 0 : index];
+    aiPhrase = aiPhrases[receipt ? 0 : index];
     aiStages = receipt
       ? [['switch', 350], ['scan', 1600], ['pause', 250], ...aiResultStages]
       : [
@@ -956,11 +980,11 @@
     aiLayout.dataset.type = aiPhrase.type;
     enterAiStage();
     setAiText(aiTyped, '');
-    if (receipt) setAiText(aiReceiptDate, aiDateFormatters[aiLang].format(new Date()));
+    if (receipt) setAiText(aiReceiptDate, aiDay.format(new Date()));
     aiIcon.setAttribute('href', '#ai-icon-' + aiPhrase.icon);
     setAiText(aiCategory, aiPhrase.category);
     setAiText(aiDate, aiPhrase.date);
-    setAiText(aiType, aiTypeLabels[aiLang][aiPhrase.type]);
+    setAiText(aiType, aiPhrase.type === 'income' ? site.text('Gelir', 'Income') : site.text('Gider', 'Expense'));
     renderAiAmount(0);
     setAiPressed(aiModes[0], receipt);
     setAiPressed(aiModes[1], !receipt);
@@ -970,7 +994,13 @@
   }
 
   function resetAiDemo() {
-    aiLang = site.lang() === 'tr' ? 'tr' : 'en';
+    const pack = site.pack();
+    const lang = site.lang();
+    const locale = lang === 'tr' ? 'tr-TR' : lang === 'en' ? 'en-US' : lang === 'pt' ? 'pt-PT' : lang;
+    aiPhrases = pack && pack['@ai'] || phrases[lang] || phrases.en;
+    aiCurrency = site.text('₺', '$');
+    aiNumber = new Intl.NumberFormat(locale);
+    aiDay = new Intl.DateTimeFormat(locale, aiDateOptions);
     startAiStep(-1);
   }
 
@@ -1008,7 +1038,7 @@
       aiStage++;
       if (aiStage === aiStages.length) {
         const next = aiIndex + 1;
-        startAiStep(next < phrases[aiLang].length ? next : -1);
+        startAiStep(next < aiPhrases.length ? next : -1);
       } else {
         enterAiStage();
       }

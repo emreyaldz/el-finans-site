@@ -88,8 +88,8 @@ html.embed-policy .support-bot { display: none; }
 
 .support-bot-panel {
   position: absolute; right: 0; bottom: 74px; width: min(360px, calc(100vw - 40px));
-  height: min(500px, calc(100vh - 160px));
-  height: min(500px, calc(100dvh - 160px));
+  height: min(580px, calc(100vh - 160px));
+  height: min(580px, calc(100dvh - 160px));
   border: 1px solid transparent; border-radius: 18px;
   background: var(--bot-panel) padding-box, var(--bot-glass-edge) border-box;
   box-shadow: var(--bot-panel-shadow);
@@ -158,6 +158,8 @@ html.embed-policy .support-bot { display: none; }
   font: inherit; font-size: 12px; padding: 6px 10px; border-radius: 999px; cursor: pointer;
   transition: background .15s var(--bot-ease), border-color .15s var(--bot-ease);
 }
+.sb-chip { text-align: start; }
+.sb-chip-title { flex-basis: 100%; margin-top: 4px; color: var(--bot-muted); font-size: 11px; font-weight: 600; }
 .sb-chip:hover { background: var(--bot-chip-hover); border-color: var(--bot-accent); }
 .sb-actions { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 6px; }
 .sb-chip.sb-chip-link {
@@ -192,13 +194,20 @@ html.embed-policy .support-bot { display: none; }
   .support-bot-toggle { width: 48px; height: 48px; }
   .support-bot-toggle svg { width: 22px; height: 22px; }
   .support-bot-panel { bottom: 62px; }
+  /* 16 px altındaki yazı alanına dokununca iPhone sayfayı büyütür. */
+  .sb-input { font-size: 16px; }
+  .sb-msg { font-size: 14.5px; }
+  .sb-chip { min-height: 40px; padding: 8px 13px; font-size: 13.5px; }
+  .sb-suggestions-inline { padding-left: 0; }
+  .sb-send { width: 44px; height: 44px; }
+  .support-bot-close { width: 40px; height: 40px; }
 }
 
 @media (max-width: 480px) {
   .support-bot-panel {
     width: calc(100vw - 28px);
-    height: min(520px, calc(100vh - 130px));
-    height: min(520px, calc(100dvh - 130px));
+    height: min(640px, calc(100vh - 146px));
+    height: min(640px, calc(100dvh - 146px));
   }
 }
 
